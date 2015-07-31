@@ -103,3 +103,7 @@ Command-Shift-Up/Down key +0.1 / -0.1
 
 Mouse (quote from the post):
 "For example if I had a literal of 1.02 and the cursor was between the 0 and the 2, pushing the mouse wheel should increment the literal in 0.1 increments. The mouse wheel would normally scroll the text so perhaps this functionality should be via a keyboard modifier (alt?)."
+
+## 3D Mouse Support
+
+In CAD applications, 3D mice are a common input device for 6DOF navigation or manipulation. At least one vendor supplies relatively straight-forward APIs that return plain rotation and translation matrices. Support for 3D mice would be nice to have.
