@@ -7,11 +7,8 @@ The combination of QScintilla and lexertl worked smoothly. Also the problems suc
 ## Syntax Highlighting
 With the help of lexertl rules defined using regular expressions and QsciLexerCustom's styling functions, we were able to provide a number of syntax highlighting schemes for the Scintilla editor. Even the user can add its own color scheme by inserting a json file in ColorSchemes/Editor/ folder in OpenSCAD.  https://github.com/openscad/openscad/tree/master/color-schemes/editor
 
-## Folding
-Due to new ScadLexer, we were able to fold the code at each block start and ending with braces '{' and '}', and with square brackets '[' and ']'. 
-The multiline comments are also get folded. 
-
-## Auto-Indentation
+## Folding & Auto-Indentation.
+Due to new ScadLexer, we were able to fold the code at each block start and ending with braces '{' and '}', and with square brackets '[' and ']'. The multiline comments are also get folded. 
 The indents at each block started with '{' and ending with '}' will be inserted automatically.
 ![](http://i.imgur.com/sTqHPUW.png?1)
 
