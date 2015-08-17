@@ -13,6 +13,8 @@ Due to new ScadLexer, we were able to fold the code at each block start and endi
 The multiline comments are also get folded. 
 
 ![](http://postimg.org/image/fbessn42v/)
+
+![](http://tinypic.com/view.php?pic=2lwp4yr&s=8#.VdF-ft9d48o)
 ## Auto-Indentation
 The indentation at each block started with '{' and ending with '}' will be inserted automatically.
 ![](https://peak5390.files.wordpress.com/2011/12/openscad-screenshot.png)
