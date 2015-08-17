@@ -12,6 +12,7 @@ With the help of lexertl rules defined using regular expressions and QsciLexerCu
 Due to new ScadLexer, we were able to fold the code at each block start and ending with braces '{' and '}', at square brackets '[' and ']'. 
 The multiline comments are also get folded. 
 
+![](http://postimg.org/image/fbessn42v/)
 ## Auto-Indentation
 The indentation at each block started with '{' and ending with '}' will be inserted automatically.
 
