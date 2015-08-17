@@ -9,16 +9,16 @@ Scintilla editor of Openscad provides code folding that allows the user to hide 
 The block started with '{' and ending with '}' gets intended automatically.
 
 ## Error Highlighting and Position Detection
-The compilation error are highlighted in red and marked with a red circle at the left margin of the editor at the same line. The cursor is also positioned at the error position. In case of error location below than user's window's height, the window will be scrolled automatically for the error position to be shown.
+The compilation error is highlighted in red and marked with a red circle at the left margin of the editor at the same line. The cursor is also positioned at the error position. In case of error location below than user's window's height, the window will be scrolled automatically for the error position to be shown.
 
 ## Brace Matching Highlighting
 The matching braces, '{' for '}' that starts and end the block of code are highlighted to avoid mismatching of the braces that can cause a syntax error. 
 
 ## Line Wrapping
-The feature of line wrapping is added in the scintilla editor of Openscad, so that a new line can be continued in case of current line being full, to fits the complete line in the viewable window.
+The feature of line wrapping is added in the scintilla editor of Openscad, so that a new line can be continued in case of current line being full, to fit the complete line in the viewable window.
 
 ## Line Numbers 
-Line numbers at the left margin of editor are provided that proves to be really useful in large scripts and also to find the error line number.
+Line numbers at the left margin of editor are provided that are really useful in large scripts and also to find the error line number.
 
 ## Support Standard Commands
 Standard shortcuts key commands such as Ctrl-Z for Undo, Ctrl+Shift+Z for Redo, Ctrl+X for Cut, Ctrl+C for copy, Ctrl+V for Paste, Ctrl+] for Zoom in and Ctrl+[ Zoom out are provided in the scintilla editor of Openscad.
