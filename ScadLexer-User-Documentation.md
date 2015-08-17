@@ -15,7 +15,7 @@ The multiline comments are also get folded.
 ![](http://postimg.org/image/fbessn42v/)
 ## Auto-Indentation
 The indentation at each block started with '{' and ending with '}' will be inserted automatically.
-
+![](https://peak5390.files.wordpress.com/2011/12/openscad-screenshot.png)
 ## Auto Scroll to Compilation error.
 In case of any error, the cursor will be positioned that error position and window will be scrolled to show error in front of you, when required.
 
