@@ -2,6 +2,7 @@
 OpenSCAD's Scintilla Editor is now having new lexer named ScadLexer that is developed by using a QScintilla class QsciLexerCustom and lexertl.
 * **[QsciLexerCustom](http://pyqt.sourceforge.net/Docs/QScintilla2/classQsciLexerCustom.html)** class of Qscintilla has been designed specifically for writing custom lexers providing various functions for coloring and changing font of different tokens for the purpose of syntax highlighting. 
 * **[lexertl](http://www.benhanson.net/lexertl.html)** is a lexical analysis generator written by Ben Hanson. Lexertl tool is reliable and highly flexible that generates the state machine from the defined lexer rules, and return the list of tokens, each with unique ID, that has been used by QScintilla lexer custom class to be highlighted for the purpose of syntax highlighting in the Editor.
+
 The combination of QScintilla and lexertl worked smoothly. Also the problems such as [this](https://github.com/openscad/openscad/issues/1172) are solved which was causing due to using CPP lexer used by OpenSCAD's Scintilla Editor, but as ScadLexer has been written specifically for SCAD language of OpenSCAD, we have more control over it.
 
 ## Syntax Highlighting
