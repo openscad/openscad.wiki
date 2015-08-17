@@ -17,6 +17,7 @@ The indentation at each block started with '{' and ending with '}' will be inser
 
 ## Auto Scroll to Compilation error.
 In case of any error, the cursor will be positioned that error position and window will be scrolled to show error in front of you, when required.
+![](http://i.imgur.com/oOgEUtC.png)
 
 ## Adding the custom toolbar iconset
 Now the user can add his own iconset by just dropping the folder of icons for dark and light theme in Images/ folder of OpenSCAD code. By putting the folder of iconset, an option with name of folder will be added automatically in Preferences' icons window, from where the user can change the toolbar icons. the The flaticons is the default iconset.
