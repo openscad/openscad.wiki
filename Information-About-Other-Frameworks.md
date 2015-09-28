@@ -80,3 +80,7 @@ There are many existing frameworks that are helpful in identifying the goal. Som
 ## Qt3D 2.0 The FrameGraph
 
 * http://www.kdab.com/qt3d-2-0-framegraph/
+
+## GLE
+
+* https://github.com/mkkellogg/GTE
