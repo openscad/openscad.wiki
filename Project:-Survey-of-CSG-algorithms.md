@@ -57,6 +57,7 @@ of a Constructive Solid Geometry Description in Web-based Rendering Environments
 * [csg.js](https://github.com/evanw/csg.js)
 * [csgjs-cpp](https://github.com/dabroz/csgjs-cpp)
 * [ThreeCSG](https://github.com/chandlerprall/ThreeCSG)
+* [Babylon.js CSG](https://github.com/BabylonJS/Babylon.js/blob/master/src/Mesh/babylon.csg.ts)
 * [CSG-BSP](https://github.com/mkkellogg/CSG-BSP)
 
 ### Related software and other resources
