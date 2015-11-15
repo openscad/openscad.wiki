@@ -1,0 +1,25 @@
+# Model Meta Data
+
+## References
+
+* Project: https://github.com/openscad/openscad/wiki/Project:-Form-based-script-parameterization
+
+* https://github.com/openscad/openscad/issues/722
+* https://github.com/openscad/openscad/issues/1450
+
+## Model Paramteter (aka Customizer)
+
+Attached to (global) variables. Example use case is a parameter window similar to the Thingiverse Customizer. The meta-data adds information about the model parameter like description, default value and date range.
+
+See http://files.openscad.org/video/screencast-parameter-window.webm
+
+## Libraries
+
+Attached to module definitions to annotate the module. Example use case could be an automatically generated list of available modules: Import the library -> Compile -> List of available parts with description for the module and parameters is generated.
+
+See http://files.openscad.org/video/screencast-library-window.webm
+
+## BOM
+
+Attached to module instantiation the meta data can allow to collect data like bills of materials. This would also need to include values of the instance (e.g. the diameter and length of a screw() module).
+ 
