@@ -4,8 +4,11 @@
 
 * Project: https://github.com/openscad/openscad/wiki/Project:-Form-based-script-parameterization
 
-* https://github.com/openscad/openscad/issues/722
-* https://github.com/openscad/openscad/issues/1450
+* Customizer-like GUI: https://github.com/openscad/openscad/issues/722
+* Adding marker() nodes: https://github.com/openscad/openscad/pull/952
+* Multi-file export (from one scad file): https://github.com/openscad/openscad/issues/1041
+* Add layer() support to DXF export: https://github.com/openscad/openscad/issues/1044
+* Module Labels: https://github.com/openscad/openscad/issues/1450
 
 ## (Global) Variables
 
@@ -30,3 +33,4 @@ Attached to module instantiation the meta data can allow to collect data like bi
 * Bill of Material
 * Additional information for slicers, e.g. Modifier Meshes / Layer height
 * Export options, e.g. Layers for DXF, Multiple volumes for AMF
+* Labels for modules to show in the viewport
