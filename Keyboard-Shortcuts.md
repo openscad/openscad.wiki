@@ -163,7 +163,7 @@ Note: Shift-Alt manages rectangular selections
 |V    |C |Paste||
 |W    |  |||
 |X    |C |Cut selection||
-|Y    |C |Redo|!Mac|
+|Y    |C |Redo|new: Also on Mac|
 |Z    |C |Undo||
 |Z    |CS|Redo||
 
