@@ -40,6 +40,12 @@
   * [GPL]
   * http://www.thingiverse.com/thing:195962
 
+* (Printable) Chamfers for OpenSCAD
+  * by TimeWaster
+  * [GPL]
+  * http://www.thingiverse.com/thing:1305888
+  * https://github.com/SebiTimeWaster/Chamfers-for-OpenSCAD
+
 * U-Joint Library
   * by celer (http://www.thingiverse.com/celer/designs)
   * [CC-BY]
