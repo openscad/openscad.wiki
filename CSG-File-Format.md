@@ -2,7 +2,7 @@
 
 CSG file format is a lightweight, text-based, language-independent CSG data interchange format. It was derived from .scad format (https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language). CSG format defines a small set of formatting rules for the portable representation of structured CSG data.
 
-## Data Types
+## Introduction
 
 CSG format can represent three primitive types (strings, numbers, booleans) and three structured types (instructions, arrays and objects).
 
