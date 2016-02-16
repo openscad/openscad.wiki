@@ -1,8 +1,12 @@
 # CSG File Format
 
+Constructive solid geometry (CSG) is a technique used in solid modeling. Constructive solid geometry allows a modeler to create a complex surface or object by using Boolean operators to combine objects.
+
 CSG file format is a lightweight, text-based, language-independent CSG data interchange format. It was derived from .scad format (https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language). CSG format defines a small set of formatting rules for the portable representation of structured CSG data.
 
-## Introduction
+## Grammar
+
+### Introduction
 
 CSG format can represent three primitive types (strings, numbers, booleans) and three structured types (instructions, arrays and objects).
 
@@ -20,8 +24,6 @@ Instructions consist of instruction name, optional arguments and scope:
 
 Objects consist of object name and optional arguments:
 `cube(size = [15, 15, 15]);`
-
-## Grammar
 
 There are following structural characters:
 * begin-arguments "(" left bracket
@@ -86,3 +88,35 @@ A fraction part is a decimal point followed by one or more digits.
 An exponent part begins with the letter E in upper or lowercase, which may be followed by a plus or minus sign. The E and optional sign are followed by one or more digits. 
 
 Numeric values that cannot be represented as sequences of digits (such as Infinity and NaN) are not permitted.
+
+## CSG Elements
+
+This section describes standard CSG primitives and operations.
+
+### Vectors
+
+Vectors in 3d space should be represented as arrays consisting of 3 elements:
+`[0.5, 0.6, 0.3]`
+
+### Objects
+
+In CSG file format objects represent CSG primitives.
+
+#### Cube
+
+Creates a cube in the first octant. When center is true, the cube is centered on the origin.
+
+**Parameters:**
+
+    vector: size
+        dimensions of the cube represented with vector
+        default: [1, 1, 1]
+
+    boolean: center
+        false, cube is placed in 1st (positive) octant, one corner at (0,0,0)
+        true, cube is centered at (0,0,0)
+        default: false
+
+**Example:**
+
+    cube(size=[0.5, 2.0, 3.0], center=true);
