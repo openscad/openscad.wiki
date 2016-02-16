@@ -95,8 +95,14 @@ This section describes standard CSG primitives and operations.
 
 ### Vectors
 
-Vectors in 3d space should be represented as arrays consisting of 3 elements:
+Vector in 3d space should be represented as array consisting of 3 elements:
 `[0.5, 0.6, 0.3]`
+
+### Matrices
+
+4x4 matrix in 3d space should be represented as array consisting of 16 elements:
+
+`[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 15.0, 20.0, 5.0, 1]`
 
 ### Objects
 
