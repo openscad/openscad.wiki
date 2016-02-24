@@ -2,7 +2,7 @@
 
 Constructive solid geometry (CSG) is a technique used in solid modeling. Constructive solid geometry allows a modeler to create a complex surface or object by using Boolean operators to combine objects.
 
-CSG file format is a lightweight, text-based, language-independent CSG data interchange format. It was derived from .scad format (https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/The_OpenSCAD_Language). CSG format defines a small set of formatting rules for the portable representation of structured CSG data.
+CSG file format is a lightweight, text-based, language-independent CSG data interchange format. It was derived from (.scad format). CSG format defines a small set of formatting rules for the portable representation of structured CSG data.
 
 ## Grammar
 
@@ -137,4 +137,3 @@ Version of CSG file should be defined with version tag in the begining of the fi
       cube(); 
       sphere();
     }
-
