@@ -126,3 +126,15 @@ Creates a cube in the first octant. When center is true, the cube is centered on
 **Example:**
 
     cube(size=[0.5, 2.0, 3.0], center=true);
+
+## Versioning
+
+Version of CSG file should be defined with version tag in the begining of the file, for example:
+
+    #openscad 1.0
+    
+    union() {
+      cube(); 
+      sphere();
+    }
+
