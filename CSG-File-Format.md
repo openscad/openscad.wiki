@@ -36,7 +36,7 @@ There are following structural characters:
 * object-separator ";" semicolon
 * name-separator "=" equals sign
 
-Insignificant whitespace is allowed before or after any of the six structural characters.
+Insignificant whitespace is allowed before or after any of the structural characters.
 
 ### Values
 
