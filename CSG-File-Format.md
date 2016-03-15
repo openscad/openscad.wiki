@@ -121,11 +121,75 @@ Creates a cube in the first octant. When center is true, the cube is centered on
     boolean: center
         false, cube is placed in 1st (positive) octant, one corner at (0,0,0)
         true, cube is centered at (0,0,0)
-        default: false
+        default: true
 
 **Example:**
 
     cube(size=[0.5, 2.0, 3.0], center=true);
+
+#### Sphere
+
+Creates a sphere at the origin of the coordinate system.
+
+**Parameters:**
+
+    real: r
+        radius of sphere
+        default: 1.0
+
+**Example:**
+
+    sphere(r=0.5);
+
+#### Cylinder
+
+Creates a cylinder centered about the z axis. When center is true, it is also centered vertically along the z axis.
+
+**Parameters:**
+
+    real: h
+        height of the cylinder
+        default: 1.0
+
+    real: r
+        radius of cylinder
+        default: 1.0
+
+    boolean: center
+        false, cylinder is placed above XY plane
+        true, cylinder is centered at (0,0,0)
+        default: true
+
+**Example:**
+
+    cylinder(h=3.0, r=0.5, center=true);
+
+#### Cylinder (Cone)
+
+Creates a cone centered about the z axis. When center is true, it is also centered vertically along the z axis.
+
+**Parameters:**
+
+    real: h
+        height of the cone
+        default: 1.0
+
+    real: r1
+        bottom radius of cone
+        default: 1.0
+
+    real: r2
+        top radius of cone
+        default: 1.0
+
+    boolean: center
+        false, cone is placed above XY plane
+        true, cone is centered at (0,0,0)
+        default: true
+
+**Example:**
+
+    cylinder(h=3.0, r1=1.5, r2=0.0, center=true);
 
 ## Versioning
 
