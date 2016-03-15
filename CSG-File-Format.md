@@ -89,7 +89,7 @@ An exponent part begins with the letter E in upper or lowercase, which may be fo
 
 Numeric values that cannot be represented as sequences of digits (such as Infinity and NaN) are not permitted.
 
-## CSG Elements
+# CSG Elements
 
 This section describes standard CSG primitives and operations.
 
@@ -100,15 +100,15 @@ Vector in 3d space should be represented as array consisting of 3 elements:
 
 ### Matrices
 
-4x4 matrix in 3d space should be represented as array consisting of 16 elements:
+4x4 matrix in 3d space should be represented as array consisting of 4 4-element vectors:
 
-`[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 15.0, 20.0, 5.0, 1]`
+`[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [15.0, 20.0, 5.0, 1]]`
 
-### Objects
+## Objects
 
 In CSG file format objects represent CSG primitives.
 
-#### Cube
+### Cube
 
 Creates a cube in the first octant. When center is true, the cube is centered on the origin.
 
@@ -127,7 +127,7 @@ Creates a cube in the first octant. When center is true, the cube is centered on
 
     cube(size=[0.5, 2.0, 3.0], center=true);
 
-#### Sphere
+### Sphere
 
 Creates a sphere at the origin of the coordinate system.
 
@@ -141,7 +141,7 @@ Creates a sphere at the origin of the coordinate system.
 
     sphere(r=0.5);
 
-#### Cylinder
+### Cylinder
 
 Creates a cylinder centered about the z axis. When center is true, it is also centered vertically along the z axis.
 
@@ -164,7 +164,7 @@ Creates a cylinder centered about the z axis. When center is true, it is also ce
 
     cylinder(h=3.0, r=0.5, center=true);
 
-#### Cylinder (Cone)
+### Cylinder (Cone)
 
 Creates a cone centered about the z axis. When center is true, it is also centered vertically along the z axis.
 
@@ -191,7 +191,61 @@ Creates a cone centered about the z axis. When center is true, it is also center
 
     cylinder(h=3.0, r1=1.5, r2=0.0, center=true);
 
-## Versioning
+## Instructions
+
+In CSG file format instructions represent operations on CSG primitives.
+
+### Multmatrix
+
+Multiplies the geometry of all child elements with the given 4x4 transformation matrix.
+
+**Parameters:**
+
+    matrix: m
+        homogeneous transformation matrix
+        default: 1.0
+
+**Example:**
+
+    multmatrix(m=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [15.0, 20.0, 5.0, 1]]) {
+      cube(); 
+    }
+
+### Union
+
+Creates a union of all its child nodes. This is the sum of all children (logical **or**).
+
+**Example:**
+
+    union() {
+      cube(); 
+      sphere();
+    }
+
+### Difference
+
+Subtracts the 2nd (and all further) child nodes from the first one (logical **and not**).
+
+**Example:**
+
+    difference() {
+      cube(); 
+      sphere();
+    }
+
+### Intersection
+
+Creates the intersection of all child nodes. This keeps the overlapping portion (logical **and**).
+Only the area which is common or shared by **all** children is retained.
+
+**Example:**
+
+    intersection() {
+      cube(); 
+      sphere();
+    }
+
+# Versioning
 
 Version of CSG file should be defined with version tag in the begining of the file, for example:
 
