@@ -8,6 +8,7 @@ This is work in progress. Feel free to contribute!
 * [[Development HOWTO]]
 * [[Ideas for Development Tasks]]
 * [[OpenSCAD Enhancement Proposals]]
+* [OpenSCAD2 proposal](https://github.com/doug-moen/openscad2)
 
 # New Language Features
 
