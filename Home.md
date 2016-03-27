@@ -1,7 +1,7 @@
 Welcome to the OpenSCAD wiki!
 This is work in progress. Feel free to contribute!
 
-# Overview
+# Contents
 
 * [FAQ - Frequently Asked Questions](Frequently Asked Questions)
 * [[Google Summer of Code]]
