@@ -1,0 +1,1 @@
+* [[tables of keyboard shortcut]]
