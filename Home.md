@@ -9,4 +9,5 @@ This is work in progress. Feel free to contribute!
 * [[OpenSCAD Enhancement Proposals]]
 * [OpenSCAD2 proposal](https://github.com/doug-moen/openscad2)
 * [[Developer Docs]]
+* [[Various Docs]]
 
