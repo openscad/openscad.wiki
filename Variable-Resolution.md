@@ -30,8 +30,14 @@ An existing variables can be overridden by assigning it another value. Since var
 
 Variables depending on other variables are evaluated in the order they're defined. You cannot refer to a variable defined later. E.g. this won't work:
 ```
-   b = a*3;
+   b = a*3;   // Forward references are not allowed
    a = 1;
+```
+
+This also means that a variable cannot reference itself. This also won't work:
+```
+    a = 0;     // This will be replaced by the overridden definition and the value 0 thus won't exist.
+    a = a+1;
 ```
 
 **Overriding dependent variables:**
