@@ -10,7 +10,11 @@ OpenSCAD has "weird" variable resolution semantics. The weirdness of these seman
 
 **Hoisting:**
 
-Variables are _hoisted_ to the top of the main file.
+Variables are _hoisted_ to the top of the main file. This will echo "23":
+```
+    echo(a);
+    a = 23;
+```
 
 **Overrides**
 
