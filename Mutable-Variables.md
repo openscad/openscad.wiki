@@ -10,19 +10,83 @@ The real question is whether we actually want to turn OpenSCAD into a general pu
 
 This paper will help people explore the question. I describe a fairly complete set of extensions for adding mutable variables while preserving declarative semantics.
 
-## The Design
+## Version 2.0
 
-Action sequences in OpenSCAD are a syntax for writing imperative style code within the context of a purely declarative language. They describe a computation as a sequence of actions that occur in a particular order. Actions can be sequenced and combined using control flow constructs like `for`, `if` and `while`. You can define mutable variables, and incrementally update list variables. Conventional imperative algorithms can be directly expressed in OpenSCAD.
+We extend OpenSCAD with an "imperative sublanguage".
+The new keyword `do` switches to the imperative sublanguage.
+It is a language of statements that are executed for their side effects.
+You can define mutable variables, reassign those variables,
+and update arrays one element at a time.
 
-OpenSCAD remains a pure declarative language. Side effects (modifications to mutable variables) are tightly constrained so that they can't escape out of a local context. You can't define impure functions that map the same arguments onto a different result each time they are called, because it's impossible for a function to reference a global mutable variable.
+We introduce two new top level language constructs:
+ 1. A new kind of expression/statement, called a "do block". It delimits a sequence of
+    "imperative" statements which define mutable variables and operate on those variables.
+ 2. A new kind of definition, called a "procedure". It's analogous to a function, except that you can pass one or more mutable variables as arguments, by reference, and the procedure can update their values. A procedure doesn't return a result, except by modifying its arguments. A procedure can only be called from within a `do` block.
 
-This design introduces two new classes of named entity, which can be defined anywhere that variables, functions and modules can be defined:
-* Mutable variables are defined using `var`, and are different from the original immutable variables.
-* Procedures are defined using `procedure`, and are different from functions. A procedure executes a sequence of actions, causing side effects, and can modify external mutable variables that are passed as arguments to `var` parameters. A procedure doesn't return a value, except through `var` parameters.
+We introduce 4 new keywords: `do`, `var`, `while` and `procedure`.
+
+A "do block" has the syntax `do { statement1; statement2; ... }`.
+
+The following general imperative statement types are supported within a do block:
+```
+  var x;                               // define mutable variable x, initialize to undef
+  var x := 0;                          // define and initialize mutable variable
+  x := x + 1;                          // reassign an existing mutable variable
+  a[i] := x;                           // mutate a list element; a is a mutable list variable
+  p(v, 42);                            // call a procedure
+  { stmt1; stmt2; ... }                // compound statement
+  if (cond) stmt
+  if (cond) stmt else stmt
+  while (cond) stmt
+  for (..; ..; ..) stmt                // C-style for, as currently implemented
+  for (i = list) stmt
+  echo(...);
+  assert(...);
+```
+
+A do block can be used in the following contexts:
+* As an expression. In this context, it contains at least one `return` statement,
+  which specifies the value of the expression.
+* As an element of a list constructor.
+  In this context, it contains at least one `yield` statement,
+  which adds another value to the list being constructed,
+  then continues execution.
+* As a geometry statement, at the top level of a script,
+  or within a module definition, or within a regular `{...}`
+  compound geometry statement.
+  In this context, it contains at least one `yield` statement,
+  which adds another shape to the group being constructed,
+  then continues execution.
+
+The following special imperative statement types are supported:
+```
+  return expr;        // only legal when do block is used as an expression
+  yield expr;         // only legal when do block is used as an element of a list constructor
+  yield module-call;  // only legal when do block is used as a geometry statement
+  return;             // only legal within a procedure definition
+```
+
+A procedure definition has the syntax
+```
+  procedure name(param1, param2, ...) { statement* }
+```
+There are two kinds of parameter:
+ * If the parameter is declared `var <id>`,
+   then the argument is a mutable variable passed by reference,
+   of the form `x` or `x[i]`, which the procedure can mutate
+   by assigning to the parameter.
+ * If the parameter is declared `<id>`,
+   then the argument is an ordinary expression, passed by value.
+
+There are no optional parameters, default values, or keyword parameters.
+A procedure is called using the syntax `pname(arg1,arg2,...)`,
+but only within an imperative context.
+
+### Examples
 
 Here is an imperative style factorial function:
 ```
-function factorial(n) = valof {
+function factorial(n) = do {
   var result := 1;
   for (i = [1:n])
     result := result * i;
@@ -30,97 +94,108 @@ function factorial(n) = valof {
 };
 ```
 
-`valof { ... }` is a new kind of expression. It contains an action sequence which is executed in imperative order. It can occur anywhere, not just in a function body.
-
 Here is an imperative style quicksort function:
 ```
-function quicksort(list) = valof {
+function quicksort(list) = do {
    var array := list;
-   call sort(array, 0, len(list));
+   _sort(array, 0, len(list));
    return array;
-   procedure sort(var array, left, right) {
-      var index;
-      call partition(array, left, right, index);
-      if (left < index - 1)
-         sort(array, left, index - 1);
-      if (index < right)
-         sort(array, index, right);
-   };
-   procedure partition(var array, left, right, var i) {
-      i := left;
-      var j := right;
-      var pivot := array[floor((left + right) / 2)];
-      while (i <= j) do {
-         while (array[i] < pivot)
-            i := i + 1;
-         while (array[j] > pivot)
-            j := j - 1;
-         if (i <= j) do {
-            var tmp := array[i];
-            array[i] := array[j];
-            array[j] := tmp;
-            i := i + 1;
-            j := j + 1;
-         }
+};
+procedure _sort(var array, left, right) {
+   var index;
+   _partition(array, left, right, index);
+   if (left < index - 1)
+      _sort(array, left, index - 1);
+   if (index < right)
+      _sort(array, index, right);
+};
+procedure _partition(var array, left, right, var i) {
+   i := left;
+   var j := right;
+   var pivot := array[floor((left + right) / 2)];
+   while (i <= j) {
+      while (array[i] < pivot)
+         i := i + 1;
+      while (array[j] > pivot)
+         j := j - 1;
+      if (i <= j) {
+         var tmp := array[i];
+         array[i] := array[j];
+         array[j] := tmp;
+         i := i + 1;
+         j := j + 1;
       }
-   };
+   }
 };
 ```
 
-Here are the basic action types:
+Here's an example of a do block appearing as an element of a list constructor.
+It uses `yield` to add elements to the array under construction.
+It's an imperative style list comprehension.
 ```
-  var x                                  // define a mutable variable, initialize to undef
-  var y := 0                             // define and initialize a mutable variable
-  x := x + 1                             // mutate a variable
-  a[i] := x                              // mutate a list element; a is a mutable list variable
-  pi = 3.1416                            // define an immutable variable
-  function f(x) = x + 1                  // define a function
-  procedure p(var x, y) { action; ... }  // define a procedure
-  call p(v, 42)                          // call a procedure
-  let (id=expr) action
-  do { action1; action2; ... }           // compound action
-  if (cond) action
-  if (cond) action else action
-  while (cond) action
-  for (..; ..; ..) action                // C-style for, as currently implemented
-  for (i = list) action
-  echo(...)
-  assert(...)
-```
-
-Actions are legal in 4 different contexts:
- 1. Within a `valof` expression, where there is an additional `return expr`
-    action that must be used to return a value.
- 2. Within a procedure, where there is an optional `return` action
-    that can be used to exit the procedure early.
- 3. At the top level, in a module definition, or in {...} for constructing geometry.
-    In this context, module definitions and module calls are additional
-    action types. This is a generalization of the existing statement syntax.
- 4. Within a list constructor. Torsten has already unified list literals `[a,b,c]`
-    with list comprehensions `[for(i=L)i]` to create generalized list constructors:
-    `[a,b,for(i=L)i]`. This generalizes them further: any basic action can occur in a
-    list constructor, and *expr* is an additional action that adds a new value to
-    the list under construction. For example,
-```
-    function fibonacci(n) =
-    [
-       var first := 0,
-       var second := 1,
-       for (i = [0:n]) do {
+function fibonacci(n) =
+[
+   do {
+       var first := 0;
+       var second := 1;
+       for (i = [0:n]) {
           var next;
           if (i <= 1)
-             next := i
-          else do {
+             next := i;
+          else {
              next := first + second;
              first := second;
              second := next;
           };
-          next   // add the value of next to the list
+          yield next;
        }
-    ];
+   }
+]; 
 ```
 
-In order to maintain pure declarative semantics, and ensure compatibility with OpenSCAD2, there are some restrictions.
-* When a mutable variable is referenced in an expression, the current value is taken. In OpenSCAD2, this applies to anonymous function literals as well: the current value is captured each time the function literal is evaluated. (By contrast, in an imperative language, a function literal captures the variable, not the variable's current value, which results in an impure function.)
-* A `valof` expression or a list constructor expression can reference an external mutable variable, but only to read it, not to write it. Expressions cannot have non-local side effects.
-* Definitions (rvalue definitions `id = expr`, function, module and procedure definitions) are not permitted to reference externally defined mutable variables at all, not even to read them. A procedure can only read and write external mutable variables that are passed as explicit arguments. The meaning of a definition is independent of the current state of the mutable variables in an action sequence.
+### Design Considerations
+
+OpenSCAD remains a pure declarative language.
+* Expressions and function calls remain side effect free.
+  Side effects (modifications to mutable variables) are tightly constrained
+  so that they aren't visible outside of a `do` block.
+* You can't define impure functions that map the same arguments onto a different result each time they are called, because it's impossible for a function to reference a global mutable variable.
+
+You can't define a mutable variable at the top level.
+A library can't export a mutable variable.
+They can only be defined locally within a `do` block.
+
+You can't define functions, modules or immutable variables (like `pi = 3.1416;`)
+within a `do` block. One reason: this makes it impossible for a function definition
+to "capture" a mutable variable, and thus become an impure function.
+Another reason: I can't reconcile this with the semantics of definitions in OpenSCAD2. 
+
+When a mutable variable is referenced in an expression, the current value is taken. In OpenSCAD2, this applies to anonymous function literals as well: the current value is captured each time the function literal is evaluated. (By contrast, in an imperative language, a function literal captures the variable, not the variable's current value, which results in an impure function.)
+
+Since `do` blocks can be used as expressions, and expressions can occur in a `do` block, it follows that
+`do` blocks can be nested. However, a `do` block can reference an external mutable variable only to read it, not to write it. Expressions cannot have non-local side effects.
+
+The imperative sublanguage syntax is mostly C-like.
+* There is a distinction between `var x := 0;` and `x := 0;`.
+  The first defines a new mutable variable, and establishes its scope
+  as local to the smallest enclosing set of curly braces.
+  The second reassigns an existing variable.
+  This distinction is required in any imperative language that allows
+  variables to be declared locally within a compound statement
+  (like C and Javascript, unlike Python).
+* The `:=` assignment operator (from Pascal) is used rather than `=` (from C),
+  because this makes it very obvious when you are reading code
+  in the imperative sublanguage. It's important to make this visual
+  distinction to avoid confusion.
+  Otherwise, we'll have constant forum questions about why `x = x + 1;`
+  doesn't work here, when it clearly does work over there.
+
+The imperative syntax is designed to rigidly partition imperative statements
+from declarative statements/expressions: there is no overlap, no context where
+either is allowed.
+* The meaning of `{...}` in the imperative language is a C-like compound statement.
+  In OpenSCAD2, the same syntax is an object literal, but there's no context where
+  either could occur, so there's no ambiguity.
+* The reason procedures don't have a return value (other than modifying argument variables)
+  is that I do not want a procedure call to be an expression. Expressions cannot have
+  side effects.
