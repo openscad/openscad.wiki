@@ -12,5 +12,10 @@ One student was accepted, Amarjeet Singh Kapoor.
 Internal resources:
 * [[Project:-Form-based-script-parameterization]]
 
-**Discussion of Project plan at:** [Doc file of project plan](https://docs.google.com/document/d/1aApCk8EhMfRhIVowKLpZG1hpHHiQJxtYKwW_K5h4H4A/edit)
+**Discussion of Project plan at:** 
+* [Doc file for project plan](https://docs.google.com/document/d/1aApCk8EhMfRhIVowKLpZG1hpHHiQJxtYKwW_K5h4H4A/edit)
+* [Google sheet for project plan](https://docs.google.com/spreadsheets/d/1uONg82Ico6Te2qOI8CofqStwoJK5XXbRBou2VoTI3pY/edit?usp=sharing)
+
+
+
 
