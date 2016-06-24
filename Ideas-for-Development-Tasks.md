@@ -48,6 +48,7 @@ While at it, improvements could include
 * Add more GUI items to Preferences
 * Rework menus (they're a bit messy)
 * More well-behaved MDI across platforms
+* Improve accessibility (Qt5 is supposed to support this much better than Qt4)
 
 Difficulty: Relatively easy - especially if there is already Qt experience.
 
