@@ -129,6 +129,18 @@ Today we support DXF importfor 2D data. SVG is a much more widely used format fo
 
 Difficulty: Pretty straight-forward. The interface would be providing line segments to an internal 2D polygon class
 
+## AI import (Illustrator)
+
+A lot of people appear to be using Illustrator to draw vector graphics, especially students who get access to Illustrator through school.
+
+Difficulty: Intermediate. A bit tricky to test against various version of the proprietary .ai file format. Idea: Layer this on top of the SVG importer.
+
+Resources:
+* https://github.com/sk1project/uniconvertor
+* https://hanwen.home.xs4all.nl/public/software/ai2svg.py
+* https://github.com/iconic/illustrator-svg-exporter/blob/master/SVG%20Exporter.jsx
+* Check Inkscape and Scribus AI importers
+
 ## OBJ import/export
 
 For import, see https://github.com/openscad/openscad/issues/351
