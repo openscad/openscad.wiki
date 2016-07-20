@@ -3,3 +3,4 @@
 * [[CSG File Format]]
 * [[Path locations]]
 * [[DXF Import]]
+* [[SVG Import]]
