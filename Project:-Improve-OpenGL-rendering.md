@@ -36,6 +36,7 @@ See https://github.com/openscad/openscad/wiki/Information-About-Other-Frameworks
 * Display of 2-dim objects [#362](https://github.com/openscad/openscad/issues/362)
 * build problems with libgles2 [#292](https://github.com/openscad/openscad/issues/292)
 * Progressive display of rendered components [#64](https://github.com/openscad/openscad/issues/64)
+* Provide antialias / multisampling settings for the 3d view [#1769](https://github.com/openscad/openscad/issues/1769)
 
 ### Further functionality which could be enabled by this
 
