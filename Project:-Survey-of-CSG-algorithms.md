@@ -52,7 +52,7 @@ of a Constructive Solid Geometry Description in Web-based Rendering Environments
 ### Existing libraries or software
 * [Cork](https://github.com/gilbo/cork) - by Gilbert Bernstein
 * [libigl](http://libigl.github.io/libigl/tutorial/tutorial.html#booleanoperationsonmeshes) - [blog](http://www.alecjacobson.com/weblog/?tag=libigl)
-* [Carve](https://code.google.com/p/carve) (see also pyPolyCSG) ([on github](https://github.com/folded/carve) [a fork on github](https://github.com/VTREEM/Carve))
+* [Carve](https://code.google.com/p/carve) (see also pyPolyCSG) ([on github](https://github.com/folded/carve) / [a fork on github](https://github.com/VTREEM/Carve))
 * [OpenCASCADE](http://www.opencascade.org) (see also [OCE](https://github.com/tpaviot/oce), [PythonOCC](http://www.pythonocc.org), [Cadmium](https://github.com/jay3sh/cadmium), [CADQuery](https://github.com/dcowden/cadquery) )
 * [CSGTool](https://github.com/sshirokov/csgtool)
 * [csg.js](https://github.com/evanw/csg.js)
