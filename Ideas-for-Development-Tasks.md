@@ -4,8 +4,6 @@ This is a list of ideas for relatively stand-alone development tasks which would
 
 * [[Project: Multi threaded geometry rendering]]
 
-* [[Project: Form based script parameterization]]
-
 * [[Project: Improve DXF import and export]]
 
 * [[Project: Improve OpenGL rendering]]
