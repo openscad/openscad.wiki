@@ -127,7 +127,7 @@ Today we support DXF importfor 2D data. SVG is a much more widely used format fo
 
 Difficulty: Pretty straight-forward. The interface would be providing line segments to an internal 2D polygon class
 
-## AI import (Illustrator)
+### AI import (Illustrator)
 
 A lot of people appear to be using Illustrator to draw vector graphics, especially students who get access to Illustrator through school.
 
