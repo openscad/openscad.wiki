@@ -123,13 +123,14 @@ In CAD applications, 3D mice are a common input device for 6DOF navigation or ma
 # New functionality
 
 ## SVG import
-Today we support DXF importfor 2D data. SVG is a much more widely used format for this.Importing needs to be robust and well tested.
 
-Difficulty: Pretty straight-forward. The interface would be providing line segments to an internal 2D polygon class
+Today we support DXF import for 2D data. SVG is a much more widely used format for this. Importing needs to be robust and well tested. We already have preliminary SVG support as an experimental feature and this needs to be finalized and robustified.
+
+Difficulty: Relatively straight-forward. Needs to be structured and pay close attention to testing. Experience with vector tools like Inkscape and Illustrator is a plus
 
 ### AI import (Illustrator)
 
-A lot of people appear to be using Illustrator to draw vector graphics, especially students who get access to Illustrator through school.
+A lot of people appear to be using Adobe Illustrator to draw vector graphics, especially students who get access to Illustrator through school.
 
 Difficulty: Intermediate. A bit tricky to test against various version of the proprietary .ai file format. Idea: Layer this on top of the SVG importer.
 
