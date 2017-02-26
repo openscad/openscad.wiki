@@ -3,7 +3,7 @@
 * BOLTS library
   * by Johannes Reinhardt
   * [LGPLv2.1]
-  * http://jreinhardt.github.io/BOLTS/
+  * http://www.bolts-library.org/en/index.html
 
 * local library: Local coordinate system helpers
   * by Johannes Reinhardt
