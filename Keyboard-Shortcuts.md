@@ -146,7 +146,7 @@ Note: Shift-Alt manages rectangular selections
 |0    |  |||
 |A    |C |Select All||
 |C    |C |Copy selection||
-|D    |C |Duplicate Selection||
+|D    |C |Duplicate Selection||FIXME-->comments
 |G    |  |||
 |I    |  |||
 |J    |  |||
