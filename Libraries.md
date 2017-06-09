@@ -25,6 +25,11 @@
   * [CC-BY-SA]
   * http://www.thingiverse.com/thing:212041/
 
+* OpenSCAD_connectors: Connectors for Aluminum Extrusions
+  * by Alex Gaudio
+  * [MIT License]
+  * https://github.com/adgaudio/OpenSCAD_connectors
+
 * Customizable crystalline structure
   * by jgrisolia (http://www.thingiverse.com/jgrisolia/designs)
   * [CC-BY-SA]
