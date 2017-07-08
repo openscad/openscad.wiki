@@ -107,6 +107,8 @@ Mouse (quote from the post):
 
 In CAD applications, 3D mice are a common input device for 6DOF navigation or manipulation. At least one vendor supplies relatively straight-forward APIs that return plain rotation and translation matrices. Support for 3D mice would be nice to have.
 
+[This has already been implemented for an older version](https://github.com/xythobuz/spacenav-plus/blob/public/patches/OpenSCAD/0001-Added-hacky-spnav-lib-support.patch)!
+
 ## Basic language features
 
 ### [[File Format Versioning]]
