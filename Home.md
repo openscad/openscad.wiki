@@ -3,7 +3,7 @@ This is work in progress. Feel free to contribute!
 
 # Contents
 
-* [FAQ - Frequently Asked Questions](Frequently Asked Questions)
+* [[Frequently Asked Questions]]
 * [[Google Summer of Code]]
 * [[Ideas for Development Tasks]]
 * [[OpenSCAD Enhancement Proposals]]
