@@ -1,2 +1,2 @@
-* [[Development HOWTO]]
+* [[Development How To]]
 * [[Fontconfig notes]]
