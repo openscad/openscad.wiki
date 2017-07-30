@@ -20,6 +20,11 @@
 * support large number of features
 * difficult to integrate
 
+## Eclipse plugin
+* http://onebeartoe.org/tours/programming-languages/openscad/ide-support/
+* eSCAD – An Eclipse OpenSCAD editor 
+http://www.patricklie.com/projects/escad/
+
 ## OpenSCAD editor
 * simple
 * syntax highlighting
