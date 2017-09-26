@@ -75,3 +75,9 @@
   * [CC-BY-SA]
   * http://www.thingiverse.com/thing:349943
   * https://github.com/davidson16807/relativity.scad
+
+* Flightcase parts library:
+  * by Bernd Zeimetz
+  * work in progress, but might not be finished - patches welcome!
+  * [GNU LGPL]
+  * https://github.com/bzed/openscad-flightcase
