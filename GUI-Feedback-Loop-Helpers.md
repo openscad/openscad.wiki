@@ -6,3 +6,5 @@ The idea comes from Nate Robins excellent OpenGL tutorials at https://user.xmiss
 
 Another incarnation of the same idea has recently surfaced in this talk by Bret Victor: http://vimeo.com/36579366
 
+Also [Khan Academy](https://www.khanacademy.org/computing/computer-programming/programming/variables/p/intro-to-variables) is using it. You can click on any number and get a element that can be dragged to change the value.
+
