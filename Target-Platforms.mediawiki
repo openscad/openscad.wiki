@@ -5,13 +5,15 @@ This is an attempt to enumerate target platforms and what libraries and tools ar
 === GCC ===
 https://gcc.gnu.org/projects/cxx-status.html
 
-=== Xcode ===
+=== Xcode / clang ===
 
 * 10.8: Xcode 5.1.1 (clang 3.4)
 * 10.9: Xcode 6.2 (clang 3.6)
 * 10.10: Xcode 7.2.1 (clang 3.8)
 * 10.11: Xcode 8.2.1 (clang 3.9)
 * 10.12: Currently Xcode 9.2 (clang 4.0)
+
+https://clang.llvm.org/cxx_status.html
 
 == Mac OS X ==
 
