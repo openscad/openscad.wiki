@@ -37,9 +37,8 @@ FIXME: AppImage
 
 === Linux distros ===
 
-
 {|
-|Component || Ubuntu 14.04 LTS || Ubuntu 12.04 LTS || Debian9 Stretch || Debian8 Jessie || Fedora 20 || Fedora 21 || Fedora 22 || Fedora rawhide || SUSE 12.x
+|Component || Ubuntu 14.04 LTS || Ubuntu 16.04 LTS || Debian9 Stretch || Debian8 Jessie || Fedora 20 || Fedora 21 || Fedora 22 || Fedora rawhide || SUSE 12.x
 |-
 | GCC    || [https://packages.ubuntu.com/trusty/devel/g++ 4.8.2] || [http://packages.ubuntu.com/xenial/devel/g++ 5.3.1] || [https://packages.debian.org/stretch/devel/g++ 6.3.0] || [https://packages.debian.org/jessie/gcc 4.8.2] || [https://apps.fedoraproject.org/packages/gcc 4.8.3] || [https://apps.fedoraproject.org/packages/gcc 4.9.2] || [https://apps.fedoraproject.org/packages/gcc 5.0.0] || [https://apps.fedoraproject.org/packages/gcc 5.0.0] || suse
 |-
@@ -62,4 +61,3 @@ FIXME: AppImage
 |glew      || [http://packages.ubuntu.com/trusty/libglew-dev 1.10.0] || [http://packages.ubuntu.com/xenial/libglew-dev 1.13.0] || [https://packages.debian.org/stretch/libglew-dev 2.0.0] || [https://packages.debian.org/jessie/libglew1.10 1.10.0] || [https://apps.fedoraproject.org/packages/glew 1.9.0] || [https://apps.fedoraproject.org/packages/glew 1.10.0] || [https://apps.fedoraproject.org/packages/glew 1.10.0] || [https://apps.fedoraproject.org/packages/glew 1.10.0] || suse
 |-
 |}
-
