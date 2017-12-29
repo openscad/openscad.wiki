@@ -1,11 +1,22 @@
 This is an attempt to enumerate target platforms and what libraries and tools are available. The idea is to structure OpenSCAD dependencies and minimum version requirements of misc libs and tools.
 
-* Mac OS X: We build our own packages with [http://brew.sh Homebrew] and manage the versions ourselves. We support Mac OS X 10.8 or later as a development platform, using Xcode 5 (Apple clang  5; LLVM clang 3.3svn). gcc is no longer supported.
-* MacPorts: OpenSCAD is included in [http://macports.org MacPorts] and thus uses the latest version of packages there.
-* Windows: We use [http://mxe.cc MXE] to build packages. They tend to be fairly recent.
-* Linux-static: FIXME
+== Mac OS X ==
 
-Linux distributions:
+* Binary build
+* Homebrew: We build our own packages with [http://brew.sh Homebrew] and manage the versions ourselves. We support Mac OS X 10.8 or later as a development platform, using Xcode 5 (Apple clang  5; LLVM clang 3.3svn). gcc is no longer supported.
+* MacPorts: OpenSCAD is included in [http://macports.org MacPorts] and thus uses the latest version of packages there.
+
+== Windows ==
+We use [http://mxe.cc MXE] to build packages. They tend to be fairly recent.
+
+== Linux ==
+
+=== Self-contained builds ==
+
+FIXME: AppImage
+
+=== Linux distros ===
+
 {|
 |Component || Ubuntu 14.04 LTS || Ubuntu 12.04 LTS || Debian7 Wheezy || Debian8 Jessie || Fedora 20 || Fedora 21 || Fedora 22 || Fedora rawhide || SUSE 12.x
 |-
