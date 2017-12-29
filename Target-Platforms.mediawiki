@@ -2,8 +2,13 @@ This is an attempt to enumerate target platforms and what libraries and tools ar
 
 == Mac OS X ==
 
-* Binary build
-* Homebrew: We build our own packages with [http://brew.sh Homebrew] and manage the versions ourselves. We support Mac OS X 10.8 or later as a development platform, using Xcode 5 (Apple clang  5; LLVM clang 3.3svn). gcc is no longer supported.
+Deployment target: 10.8
+
+Compiler: We use Xcode (clang) as the primary compiler for Mac. We generally require the latest Xcode release for each target platform.
+
+* Binary build. We typically build binaries on a recent version of both macOS and Xcode and set the lowest reasonable deployment target.
+
+* Homebrew: We support using [http://brew.sh Homebrew] to build all dependencies and build OpenSCAD natively on any supported version of OS X.
 * MacPorts: OpenSCAD is included in [http://macports.org MacPorts] and thus uses the latest version of packages there.
 
 == Windows ==
