@@ -16,7 +16,7 @@ We use [http://mxe.cc MXE] to build packages. They tend to be fairly recent.
 
 == Linux ==
 
-=== Self-contained builds ==
+=== Self-contained builds ===
 
 FIXME: AppImage
 
