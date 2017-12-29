@@ -1,5 +1,10 @@
 This is an attempt to enumerate target platforms and what libraries and tools are available. The idea is to structure OpenSCAD dependencies and minimum version requirements of misc libs and tools.
 
+== C++ and Compilers ==
+
+
+https://gcc.gnu.org/projects/cxx-status.html
+
 == Mac OS X ==
 
 Deployment target: 10.8
