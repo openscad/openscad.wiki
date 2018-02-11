@@ -39,6 +39,7 @@ For the body use this:
 >
 > `<your forum username>` e.g.MichaelAtOz
 > Forum Admin
+>
 > \* You may have subscribed already (+1), most people have not subscribed yet ...
 
 Tick the 'Send a copy of this message to me' box, convince the robot that you are not a robot, Click 'Send Email'.
