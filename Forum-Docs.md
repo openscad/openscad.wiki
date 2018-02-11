@@ -12,16 +12,19 @@ See [Nabble Help](http://n8.nabble.com/help/Index.jtp) for general information.
 The main activity of the Forum Admins is to authorise new members.
 Previously anyone could post to the forum after registering. However a spammer started registering fake users and posting junk. So the permissions were changed, requiring a use to be a 'member' before they can post.
 
+## User Registration
 How a user registers and seeks membership is laid out in a pinned [post on the forum](http://forum.openscad.org/Registration-amp-Subscription-Info-The-Forum-amp-the-Mailing-list-working-hand-in-hand-td21660.html).
 
+## Grant Membership
 When a user requests access the Admins get an email with the details and a link to the user's management page.
 
-<quick & dirty description until I work out how to show screen shots>
+_<quick & dirty description until I work out how to show screen shots>_
 
 Check the explanation in the email & check the format of the email address.
 
 New users which have a username in ALLCAPS and an email like:
-  `<some name not the same as username><some numbers>@<one of the common free emails gmail/yahoo etc>`
+
+  `<name not the same as username><digits>@<one of the common free emails gmail/yahoo etc>`
 
 match those used by the spammer, if the explanation shows nothing OpenSCAD related, it may be worth emailing the user asking why they want access. Whenever I have done this, I have never had a reply.
 
