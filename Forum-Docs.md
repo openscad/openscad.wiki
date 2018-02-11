@@ -41,6 +41,7 @@ For the body use this:
 > You probably* also need to subscribe to the Mailing List, see the first pinned post.
 >
 > `<your forum username>` e.g.MichaelAtOz
+>
 > Forum Admin
 >
 > \* You may have subscribed already (+1), most people have not subscribed yet ...
