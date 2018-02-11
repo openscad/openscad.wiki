@@ -24,7 +24,7 @@ Check the explanation in the email & check the format of the email address.
 
 New users which have a username in ALLCAPS and an email like:
 
-  `<name not the same as username><digits>@<one of the common free emails gmail/yahoo etc>`
+  `<name not the same as username><digits>@<common free emails gmail/yahoo etc>`
 
 match those used by the spammer, if the explanation shows nothing OpenSCAD related, it may be worth emailing the user asking why they want access. Whenever I have done this, I have never had a reply.
 
