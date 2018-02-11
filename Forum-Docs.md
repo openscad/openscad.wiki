@@ -6,6 +6,37 @@ The Forum is hosted by [nabble.com](http://www.nabble.com/).
 There are currently two administrators kintel & MichaelAtOz (contact kintel if you wish to volunteer).  
 Admin is currently pretty _Ah-Hoc_, I (MichaelAtOz) will attempt to document it better here.
 See [Nabble Help](http://n8.nabble.com/help/Index.jtp) for general information.
+
+# Forum Admin
+
+The main activity of the Forum Admins is to authorise new members.
+Previously anyone could post to the forum after registering. However a spammer started registering fake users and posting junk. So the permissions were changed, requiring a use to be a 'member' before they can post.
+
+How a user registers and seeks membership is laid out in a pinned [post on the forum](http://forum.openscad.org/Registration-amp-Subscription-Info-The-Forum-amp-the-Mailing-list-working-hand-in-hand-td21660.html).
+
+When a user requests access the Admins get an email with the details and a link to the user's management page.
+<quick & dirty description until I work out how to show screen shots>
+Check the explanation in the email & check the format of the email address.
+New users which have a username in ALLCAPS and an email like:
+> <some name not the same as username><some numbers>@<one of the common free emails gmail/yahoo etc>
+match those used by the spammer, if the explanation shows nothing OpenSCAD related, it may be worth emailing the user asking why they want access. Whenever I have done this, I have never had a reply.
+
+To approve the request, click the link on the email, this will show the user management page.
+Click the 'Members' group box, click 'Save Changes'.
+Then Select and Copy the user's email address, this is used in the next step.
+Click 'Send Email to <username>', for the subject use 'Welcome - <username> - <paste email address>',
+For the body use this:
+
+> I've added you to the members group, you can now post to the Forum.
+> You probably* also need to subscribe to the Mailing List, see the first pinned post.
+>
+> <your forum username> e.g.MichaelAtOz
+> Forum Admin
+> * You may have subscribed already (+1), most people have not subscribed yet ...
+
+Tick the 'Send a copy of this message to me' box, Click 'Send Email', convince the robot that you are not a robot. This keeps a handy list of the username & email address. Set up a email rule to store them somewhere for a while.
+(Marius - If I'm away please forward me any such email you get)
+
 # Nabble Internals:
 There are two aspects, the nabble configuration and nabble customisation.  
 ## Nabble Configuration:
