@@ -8,6 +8,8 @@ This is a list of ideas for relatively stand-alone development tasks which would
 
 * [[Project: Improve OpenGL rendering]]
 
+* [[Project: Add support for exporting models in STEP format]]
+
 * [[Project: Survey of CSG algorithms]]
 
 * [[Project: Offline documentation]]
