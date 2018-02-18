@@ -4,10 +4,15 @@ The integrated text editor improved quite a bit recently but there's still a num
 
 ## Details
 
-This project is about adding more IDE style features to the OpenSCAD editor, examples include
+This project is about adding more IDE style features to the OpenSCAD editor. Some of those features have already a prototype implementation so those would require review of the existing code continue from there.
+
+Examples for useful features:
 * Multi-file editing
 * Context sensitive help / autocomplete while typing code
 * Simple changing of values / numbers via mouse
+* Better integration with the parser (error reporting, jump to definitions, ...)
+
+The main challenge is to select just a small number of features but implement those in a way that really improves the usage. Ideally this involves making different prototypes and including feedback from the user community.
 
 ## Expected Outcome
 
