@@ -36,5 +36,5 @@ Hard
 ## Additional Information
 
 Known libraries:
-* StepCode - http://stepcode.org/
+* StepCode - http://stepcode.org/  (https://github.com/stepcode/stepcode)
 * OpenCASCADE - https://www.opencascade.com/
