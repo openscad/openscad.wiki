@@ -37,7 +37,11 @@ We use [http://mxe.cc MXE] to build packages. They tend to be fairly recent.
 
 === Self-contained builds ===
 
-FIXME: AppImage
+* AppImage: Nightly builds of github master on [https://build.opensuse.org/package/show/home:t-paul/OpenSCAD OBS] for x86_64, OBS does support ARM (armv7l, aarch64) but those are not building due to dependency issues.
+
+* Snap: Nightly builds of github master on [https://snapcraft.io/openscad-nightly snapcraft.io] 
+
+* Flatpak: Release build on [https://flathub.org/apps/details/org.openscad.OpenSCAD Flathub]
 
 === Linux distros ===
 
