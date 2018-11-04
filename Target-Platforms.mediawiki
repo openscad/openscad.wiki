@@ -1,5 +1,17 @@
 This is an attempt to enumerate target platforms and what libraries and tools are available. The idea is to structure OpenSCAD dependencies and minimum version requirements of misc libs and tools.
 
+== General ==
+
+Overall target for upcoming 2018.xx release is
+* Minimal compiler support: C++11
+* Minimal Qt version: 4.8 (best effort), 5.2 (preferred)
+* MacOS: OS X Mountain Lion / 10.8
+* Windows: Windows 7
+* [https://www.debian.org/releases/ Debian release]: Jessie / Debian8 (2015-04-26)
+* [https://wiki.ubuntu.com/Releases Ubuntu release]: Xenial / 16.04 LTS (2016-04-21) (currently 14.04 LTS should still work too)
+* [https://fedoraproject.org/wiki/Releases Fedora release]: 24 (2016-06-21)
+* [https://en.wikipedia.org/wiki/OpenSUSE OpenSUSE release]: 42.3 (2017-07-26), Leap 15.0 (2018-05-25) 
+* FreeBSD: ? (needs Qt4 due to missing Qt5 based QScintilla?)
 == C++ and Compilers ==
 
 === GCC ===
