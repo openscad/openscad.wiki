@@ -187,7 +187,7 @@ http://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Building_OpenSCAD_from_Sources
 
 ## Test Framework
 
-See testing.txt
+See [testing.txt](https://github.com/openscad/openscad/blob/master/doc/testing.txt)
 
 # Contributing
 
@@ -199,9 +199,9 @@ See testing.txt
 * Add or modify test cases
 * For new modules or larger changes: Add an example
 * Verify that all tests pass. Remember to run all tests (ctest -C All)
-* Update documentation (wikibooks)
+* Update documentation ([wikibooks](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual))
 * Update RELEASE_NOTES
-* Update cheatsheet
+* Update [cheatsheet](https://github.com/openscad/openscad.github.com/tree/master/cheatsheet)
 
 # References
 
