@@ -199,9 +199,10 @@ See [testing.txt](https://github.com/openscad/openscad/blob/master/doc/testing.t
 * Add or modify test cases
 * For new modules or larger changes: Add an example
 * Verify that all tests pass. Remember to run all tests (ctest -C All)
+* Update Syntax Highlighting
 * Update documentation ([wikibooks](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual))
 * Update RELEASE_NOTES
-* Update [cheatsheet](https://github.com/openscad/openscad.github.com/tree/master/cheatsheet)
+* Update [cheatsheet] (https://github.com/openscad/openscad.github.com/tree/master/cheatsheet)
 
 # References
 
