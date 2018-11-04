@@ -33,7 +33,7 @@ https://clang.llvm.org/cxx_status.html
 
 == Mac OS X ==
 
-Deployment target: 10.8
+Deployment target: 10.8 (Mountain Lion)
 
 Compiler: We use Xcode (clang) as the primary compiler for Mac. We generally require the latest Xcode release for each target platform.
 
