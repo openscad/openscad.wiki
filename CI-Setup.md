@@ -20,6 +20,8 @@ Docker based build for Windows application using MXE, configured via `.circleci/
 
 The CircleCI build of the main OpenSCAD repo uses the `mxe-{i686|x86_64}-deps` containers
 
+* gcc 7.3.0
+
 The containers defined in the [docker-openscad](https://github.com/openscad/docker-openscad) repo, which are pushed to docker hub
 * `mxe-requirements` -> base Linux setup
 * `mxe-{i686|x86_64}-gcc` -> builds GCC, currently using plugins/gcc7
