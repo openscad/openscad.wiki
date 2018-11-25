@@ -34,3 +34,6 @@ URL: https://ci.appveyor.com/project/kintel/openscad
 
 Builds OpenSCAD on Windows via the MSYS2 environment and runs the test suite (currently lib3mf is disabled as there are no MSYS2 packages for lib3mf). Configured via [`appveyor.yml`](https://github.com/openscad/openscad/blob/master/appveyor.yml).
 The test results are uploaded as AppVeyor build artifacts, so on test failures the HTML can be downloaded and viewed locally.
+
+# Coverity Scan [![Coverity Scan](https://img.shields.io/coverity/scan/2510.svg?colorA=f9d72c&logoColor=black&style=plastic)](https://scan.coverity.com/projects/2510)
+Static code analysis based on commits to the `coverity_scan` branch. This branch is just manually tracking `master` currently.
