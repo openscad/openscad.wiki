@@ -1,4 +1,4 @@
-# Travis [![Travis CI](https://api.travis-ci.org/openscad/openscad.png)](https://travis-ci.org/openscad/openscad)
+# Travis [![Travis (master)](https://img.shields.io/travis/openscad/openscad/master.svg?logo=travis&logoColor=black&colorA=f9d72c&style=plastic)](https://travis-ci.org/openscad/openscad/)
 URL: https://travis-ci.org/openscad/openscad
 
 Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/.travis.yml) in the github repo. Builds all commits and pull requests.
@@ -13,7 +13,7 @@ Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/
 * build is using Homebrew
 * additional repo with lib3mf from [homebrew-tap](https://github.com/openscad/homebrew-tap)
 
-# CircleCI [![CircleCI](https://circleci.com/gh/openscad/openscad/tree/master.svg?style=svg)](https://circleci.com/gh/openscad/openscad/tree/master)
+# CircleCI [![CircleCI (master)](https://img.shields.io/circleci/project/github/openscad/openscad/master.svg?logo=circleci&logoColor=black&colorA=f9d72c&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
 URL: https://circleci.com/gh/openscad/workflows/openscad
 
 Docker based build for Windows application using MXE, configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml). Builds every commit and pull request, artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
@@ -29,7 +29,7 @@ The containers defined in the [docker-openscad](https://github.com/openscad/dock
 * `mxe-{i686|x86_64}-deps` -> builds all OpenSCAD dependencies
 * `mxe-{i686|x86_64}-openscad` -> builds OpenSCAD application
 
-# AppVeyor [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/openscad/openscad?branch=master&svg=false)](https://ci.appveyor.com/project/kintel/openscad)
+# AppVeyor [![AppVeyor (master)](https://img.shields.io/appveyor/ci/kintel/openscad/master.svg?logo=appveyor&logoColor=black&colorA=f9d72c&style=plastic)](https://ci.appveyor.com/project/kintel/openscad)
 URL: https://ci.appveyor.com/project/kintel/openscad
 
 Builds OpenSCAD on Windows via the MSYS2 environment and runs the test suite (currently lib3mf is disabled as there are no MSYS2 packages for lib3mf). Configured via [`appveyor.yml`](https://github.com/openscad/openscad/blob/master/appveyor.yml).
