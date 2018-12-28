@@ -59,7 +59,7 @@
 |R  |C       |F_ile/R_eload||
 |S  |C       |F_ile/S_ave||
 |S  |CS      |F_ile/Save A_s||
-|T  |C       |Paste Viewport Translation|Overridden by Scintilla|
+|T  |C       |Copy Viewport Translation|Overridden by Scintilla|
 |U*||||
 |V  |C       |E_dit/P_aste||
 |W  |C       |F_ile/Close||
