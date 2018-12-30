@@ -1,4 +1,4 @@
-## # winconsole 
+## winconsole - aka openscad.com
 
 Says `TODO: Fix printing of unicode on console.`
 
@@ -16,15 +16,42 @@ CREATE_UNICODE_ENVIRONMENT: If this flag is set, the environment block pointed t
 
 **Question**: Does this make opensad.exe std & std_err output Unicode?
 
-## # openscad.exe - Command Line
+## openscad.exe - Command Line
 
 blah
 
-## # openscad.exe - GUI
+## openscad.exe - GUI
 
 Blah blah blacksheep
 
 ## Boost
+
+Boost [Class path](https://www.boost.org/doc/libs/1_55_0/libs/filesystem/doc/reference.html#class-path) {right version?} is critical. 
+
+Need to understand `Generic pathname format` v's `Native pathname format`, but: (_note ISO/IEC 9945 = POSIX = *nix - generally_)
+> [Note: No conversion occurs on ISO/IEC 9945 and Windows since they have native formats that conform to the generic format. --end note]
+> Native pathname format:  An implementation defined format. [Note: For ISO/IEC 9945 compliant operating systems, the native format is the same as the generic format. For one widely used non-ISO/IEC 9945 compliant operating system, the native format is similar to the generic format, but the directory-separator characters can be either slashes or backslashes. --end note]
+
+(_widely used non-ISO/IEC 9945 compliant_ -> Windows)
+These formats are the 'style' of a directory structure (eg POSIX v's z/VM) , **NOT** Unicode/ASCII. So ignore 'path Conversions'
+
+> An object of class path represents a path, and contains a pathname 
+
+> Path: A sequence of elements that identify the location of a file within a filesystem. The elements are the root-nameopt, root-directoryopt, and an optional sequence of filenames. [Note: A pathname is the concrete representation of a path. --end note]
+
+> Pathname: **A character string** that represents a path. Pathnames are formatted according to the generic pathname format or an implementation defined native pathname format.
+
+Types 
+>typedef value_type;  **// char for ISO/IEC 9945, wchar_t for Windows**
+
+> value_type is an implementation-defined typedef for the character type used by the operating system to represent pathnames.
+Member functions described as returning const string, const wstring, const u16string, or const u32string are permitted to return const string&, const wstring&, const u16string&, or const u32string&, respectively.
+
+> Remarks: If the value type ... is not value_type, conversion is performed by cvt.
+
+So boost `path` is **wchar_t based on Windows**. AKA wide, UTF-16.
+
+
 
 ## Qt
 
