@@ -14,7 +14,7 @@ winconsole starts openscad.exe with:
     CreateProcessW(NULL, cmd, NULL, NULL, TRUE,CREATE_UNICODE_ENVIRONMENT, NULL, NULL,&info.startupInfo, &info.processInfo)
 CREATE_UNICODE_ENVIRONMENT: If this flag is set, the environment block pointed to by lpEnvironment uses Unicode characters. 
 
-**Question**: Does this make opensad.exe std & std_err output Unicode?
+**Question**: Does this make opensad.exe stdout & stderr output Unicode?
 
 ## openscad.exe - Command Line
 
