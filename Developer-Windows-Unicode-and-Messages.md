@@ -25,8 +25,11 @@ blah
 Blah blah blacksheep
 
 ## Boost
+> Note for Cygwin users. Cygwin version 1.7 or later is required because only versions of GCC with wide character strings are supported. The library's implementation code treats Cygwin as a Windows platform, and thus uses the Windows API and uses Windows path syntax as the native path syntax.
 
-Boost [Class path](https://www.boost.org/doc/libs/1_55_0/libs/filesystem/doc/reference.html#class-path) {right version?} is critical. 
+[Filesystem](https://www.boost.org/doc/libs/1_55_0/libs/filesystem/doc/index.htm) {right version?} 
+
+[Class path](https://www.boost.org/doc/libs/1_55_0/libs/filesystem/doc/reference.html#class-path) is critical. 
 
 Need to understand `Generic pathname format` v's `Native pathname format`, but: (_note ISO/IEC 9945 = POSIX = *nix - generally_)
 > [Note: No conversion occurs on ISO/IEC 9945 and Windows since they have native formats that conform to the generic format. --end note]
