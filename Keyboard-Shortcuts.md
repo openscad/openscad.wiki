@@ -39,6 +39,7 @@
 |A  |C       |does Select A_ll|should add to menu|
 |B* ||||
 |C  |C       |E_dit/C_opy||
+|C  |CS      |Copy viewport image|
 |D  |C       |E_dit/Co_mment|Overridden by Scintilla|
 |D  |CS      |E_dit/Uncom_ment||
 |F  |C       |E_dit/Find...||
