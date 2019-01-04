@@ -39,7 +39,7 @@
 |A  |C       |does Select A_ll|should add to menu|
 |B* ||||
 |C  |C       |E_dit/C_opy||
-|C  |CS      |Copy viewport image|
+|C  |CS      |E_dit/Copy viewport image|
 |D  |C       |E_dit/Co_mment|Overridden by Scintilla|
 |D  |CS      |E_dit/Uncom_ment||
 |F  |C       |E_dit/Find...||
@@ -60,7 +60,7 @@
 |R  |C       |F_ile/R_eload||
 |S  |C       |F_ile/S_ave||
 |S  |CS      |F_ile/Save A_s||
-|T  |C       |Copy Viewport Translation|Overridden by Scintilla|
+|T  |C       |E_dit/Copy Viewport Translation|Overridden by Scintilla|
 |U*||||
 |V  |C       |E_dit/P_aste||
 |W  |C       |F_ile/Close||
