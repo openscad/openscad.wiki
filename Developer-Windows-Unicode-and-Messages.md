@@ -24,6 +24,19 @@ blah
 
 Blah blah blacksheep
 
+## openscad in general
+
+### [PlatformUtils-win.cc](https://github.com/openscad/openscad/blob/master/src/PlatformUtils-win.cc)
+Uses `std::wstring` with Windows calls, only uses `fs::path p(path);`
+
+https://github.com/openscad/openscad/blob/ed93d3fec5d11bedc06f5200a3a740a72c7b6c56/src/PlatformUtils-win.cc#L27
+```
+// convert from windows api w_char strings (usually utf16) to utf8 std::string
+std::string winapi_wstr_to_utf8( std::wstring wstr )
+```
+
+Is not called anywhere. ??
+
 ## Boost
 > Note for Cygwin users. Cygwin version 1.7 or later is required because only versions of GCC with wide character strings are supported. The library's implementation code treats Cygwin as a Windows platform, and thus uses the Windows API and uses Windows path syntax as the native path syntax.
 
