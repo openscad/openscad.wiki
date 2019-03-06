@@ -54,7 +54,13 @@ You'll need to restart the processes (e.g., command prompt) that use the system 
 
 
 ### A Python + OpenScad example
-The following pair of scripts shows how a Python script can use OpenScad constants to generate variations on the basic OpenScad model.
+The following pair of scripts shows how a Python script can use OpenScad constants to generate variations on the basic OpenScad model. 'x', 'y', and 'z' are the OpenScad constants used here to control the translation of a sphere. 
+
+Note: 
+* the syntax of how the OpenScad command is built and passed in Python,
+* the need for a separate '-D' in the command for each constant,
+* each variable without a value assigned in the OpenScad script needs a constant passed in the command.
+
 
 multi-mesh-generator.py
 ```
