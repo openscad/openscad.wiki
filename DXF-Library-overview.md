@@ -7,7 +7,7 @@
 | Programming Language | C++ | C++ | C++ | C++ |
 
 * libdxfrw
- ** Documentation/Comment: It only contains basic descriptions and very few comments.
+ * * Documentation/Comment: It only contains basic descriptions and very few comments.
 * Dime
 ** Documentation/Comment: It contains some documents and the code commented on average. 
 * dxflib
