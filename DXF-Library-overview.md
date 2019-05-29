@@ -5,11 +5,6 @@
 | 2D/3D | 2D | 3D | 2D | 3D |
 | License | [GPL2](https://github.com/LibreCAD/libdxfrw/blob/master/COPYING) | [3-clause BSD license](https://bitbucket.org/Coin3D/dime/src/default/COPYING) | [GPL2 or greater](https://github.com/qcad/qcad/blob/master/src/3rdparty/dxflib/gpl-2.0greater.txt) | [v2.1 LGPL](https://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/COPYING) |
 | Programming Language | C++ | C++ | C++ | C++ |
-| Preference Order |  |
-|  | |  |  |  |
-|  | |  |  |  |
-|  | |  |  |  |
-
 
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them.
 
@@ -31,3 +26,9 @@
   * DXF file support: It should support most of the 3D DXF files but there is a post saying there is a problem with DXF import. It's unsure that it is a BRL-CAD issue or DXF import related code issue.
 
 *The DXF support information is base on the issue that I found. I have not tested each of the libraries with all the possible DXF files.
+
+| Preference Order | libdxfrw | Dime | dxflib| BRL-CAD |
+| Xuwei | 2D(2) | 3D(1) | 2D(1) | 3D(2) |
+|  | |  |  |  |
+|  | |  |  |  |
+|  | |  |  |  |
