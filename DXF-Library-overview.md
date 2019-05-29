@@ -8,9 +8,13 @@
 
 * libdxfrw
   * Documentation/Comment: It only contains basic descriptions and very few comments.
+  * Community Support: It really depends. Some got no response for months even years, but there is commit made to the repo 3 weeks ago. We are looking at the version maintained by LibreCAD.
 * Dime
   * Documentation/Comment: It contains some documents and the code commented on average. 
+  * Community Support: Dime is fairly well maintained by Coin3D.
 * dxflib
   * Documentation/Comment: It has sufficient documentation and the code is well commented.
+  * Community Support: The version maintained by QCAD is well maintained.
 * BRL-CAD
   * Documentation/Comment: It contains basic documents and the code commented on average. 
+  * Community Support: It's well maintained but it is the minor issue for BRL-CAD and they only focus on the part that is related to solid modeling.
