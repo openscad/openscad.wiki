@@ -9,7 +9,9 @@
 |  | |  |  |  |
 |  | |  |  |  |
 |  | |  |  |  |
-If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them.
+
+
+*If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them.
 
 * libdxfrw
   * Documentation/Comment: It only contains basic descriptions and very few comments.
