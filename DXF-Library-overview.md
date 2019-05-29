@@ -27,7 +27,8 @@
 
 *The DXF support information is base on the issue that I found. I have not tested each of the libraries with all the possible DXF files.
 
-| Preference Order | libdxfrw | Dime | dxflib| BRL-CAD |
+| Name \Preference Order | libdxfrw | Dime | dxflib| BRL-CAD |
+| --- | --- | --- | --- | --- |
 | Xuwei | 2D(2) | 3D(1) | 2D(1) | 3D(2) |
 |  | |  |  |  |
 |  | |  |  |  |
