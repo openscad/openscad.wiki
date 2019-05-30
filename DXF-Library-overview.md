@@ -9,15 +9,15 @@
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them.
 
 
-* [libdxfrw](https://github.com/LibreCAD/libdxfrw)
+* **[libdxfrw](https://github.com/LibreCAD/libdxfrw)**
   * **Documentation/Comment:** It only contains basic descriptions and very few comments.
   * **Community Support:** It really depends. Some got no response for months even years, but there is commit made to the repo 3 weeks ago. We are looking at the version maintained by LibreCAD.
   * DXF file support: It should support most of 2D DXF files but there is an existing [issue](https://sourceforge.net/p/librecad/bugs/596/) with arcs has not been solved yet.
-* [Dime](https://bitbucket.org/Coin3D/dime/src/default/)
+* **[Dime](https://bitbucket.org/Coin3D/dime/src/default/)**
   * **Documentation/Comment:** It contains some documents and the code commented on average. 
   * **Community Support:** Dime is fairly well maintained by Coin3D.
   * DXF file support: No issue found yet. It should support most of the 3D DXF files.
-* [dxflib](https://qcad.org/en/90-dxflib)
+* **[dxflib](https://qcad.org/en/90-dxflib)**
   * **Documentation/Comment:** It has sufficient documentation and the code is well commented.
   * **Community Support:** The version maintained by QCAD is well maintained.
   * DXF file support: No issue found yet. It should support most of the 2D DXF files.
