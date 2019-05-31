@@ -5,7 +5,7 @@
 | 2D/3D | 2D | 3D | 2D | 3D |
 | License | [GPL2](https://github.com/LibreCAD/libdxfrw/blob/master/COPYING) | [3-clause BSD license](https://bitbucket.org/Coin3D/dime/src/default/COPYING) | [GPL2 or greater](https://github.com/qcad/qcad/blob/master/src/3rdparty/dxflib/gpl-2.0greater.txt) | [v2.1 LGPL](https://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/COPYING) |
 | Programming Language | C++ | C++ | C++ | C++ |
-| Instructions on how to integrate library | No | No | Yes | No |
+| Instructions on how to integrate library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
 
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them.
 
@@ -21,7 +21,7 @@
   * **DXF file support:** No issue found yet. It should support most of the 3D DXF files.
   * **Additional information:**
 * **[dxflib](https://qcad.org/en/90-dxflib)**
-  * **Documentation/Comment:** It has sufficient documentation and the code is well commented. It even provides some [instructions](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) on how to integrate the library for both import and export.
+  * **Documentation/Comment:** It has sufficient documentation and the code is well commented. It even provides some instructions on how to integrate the library for both import and export.
   * **Community Support:** The version maintained by QCAD is well maintained.
   * **DXF file support:** No issue found yet. It should support most of the 2D DXF files.
   * **Additional information:** According to the documentation, dxflib does not store any entities, only pass the supported entities found in the DXF file to OpenSCAD class.
