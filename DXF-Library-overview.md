@@ -26,7 +26,7 @@
   * **Community Support:** It's well maintained but it is the minor issue for BRL-CAD and they only focus on the part that is related to solid modeling.
   * **DXF file support:** It should support most of the 3D DXF files but there is a post saying there is a problem with DXF import. It's unsure whether it is a BRL-CAD issue or DXF import related code issue.
 
-*The DXF support information is base on the issue that I found. I have not tested each of the libraries with all the possible DXF files.
+*The DXF file support information is base on the issue that I found. I have not tested each of the libraries with all the possible DXF files.
 
 | Name \ Preference Order | libdxfrw | Dime | dxflib| BRL-CAD |
 | --- | --- | --- | --- | --- |
