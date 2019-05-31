@@ -8,7 +8,7 @@
 | Instructions on how to integrate the library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
 | In Debian | ? | ? | 3.17 | N/A |
 | In MXE | ? | ? | ? | N/A |
-| In Homebrew | ? | ? | ? | N/A |
+| In Homebrew | ? | ? | 2.5 | N/A |
 
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them. There is library support both 2D and 3D but it is written in python. According to Kintel, we do not have the plan to drag python into OpenSCAD.
 
