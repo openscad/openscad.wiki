@@ -9,7 +9,7 @@
 | Latest Version | v0.5.12 (2014) | 0.9.x? | ? | ? |
 | In Debian | No | 0.20111205-2.1 | 3.17 | N/A |
 | In MXE | No | coin 3.1.3 | No | N/A |
-| In Homebrew | ? | ? | 2.5 | N/A |
+| In Homebrew | No | No | 2.5 | N/A |
 
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them. There is library support both 2D and 3D but it is written in python. According to Kintel, we do not have the plan to drag python into OpenSCAD.
 
