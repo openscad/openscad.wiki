@@ -13,12 +13,12 @@
   * **Documentation/Comment:** It only contains basic descriptions and very few comments.
   * **Community Support:** It really depends. Some got no response for months even years, but there is commit made to the repo 3 weeks ago. We are looking at the version maintained by LibreCAD.
   * **DXF file support:** It should support most of 2D DXF files but there is an existing [issue](https://sourceforge.net/p/librecad/bugs/596/) with arcs has not been solved yet.
-  * **Additional information: ** 
+  * **Additional information:** 
 * **[Dime](https://bitbucket.org/Coin3D/dime/src/default/)**
   * **Documentation/Comment:** It contains some documents and the code commented on average. 
   * **Community Support:** Dime is fairly well maintained by Coin3D.
   * **DXF file support:** No issue found yet. It should support most of the 3D DXF files.
-  * **Additional information: **
+  * **Additional information:**
 * **[dxflib](https://qcad.org/en/90-dxflib)**
   * **Documentation/Comment:** It has sufficient documentation and the code is well commented.
   * **Community Support:** The version maintained by QCAD is well maintained.
@@ -28,7 +28,7 @@
   * **Documentation/Comment:** It contains basic documents and the code commented on average. 
   * **Community Support:** It's well maintained but it is the minor issue for BRL-CAD and they only focus on the part that is related to solid modeling.
   * **DXF file support:** It should support most of the 3D DXF files but there is a post saying there is a problem with DXF import. It's unsure whether it is a BRL-CAD issue or DXF import related code issue.
-  * **Additional information: ** 
+  * **Additional information:** 
 
 *The DXF file support information is base on the issue that I found. I have not tested each of the libraries with all the possible DXF files.
 
