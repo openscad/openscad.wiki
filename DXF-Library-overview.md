@@ -40,6 +40,6 @@
 | Name \ Preference Order | libdxfrw | Dime | dxflib| BRL-CAD |
 | --- | --- | --- | --- | --- |
 | Xuwei | 2D(2) | 3D(1) | 2D(1) | 3D(2) |
-|  | |  |  |  |
+| t-paul | 2D(3) |  3D(3) | 2D(2) | 2D+3D(1) / 3D(2) |
 |  | |  |  |  |
 |  | |  |  |  |
