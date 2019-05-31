@@ -7,7 +7,7 @@
 | Programming Language | C++ | C++ | C++ | C++ |
 | Instructions on how to integrate library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
 
-*If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them. There is library support both 2D and 3D but it is written in python. According to kintel, we do not have the plan to drag in python to OpenSCAD.
+*If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them. There is library support both 2D and 3D but it is written in python. According to kintel, we do not have the plan to drag python into OpenSCAD.
 
 
 * **[libdxfrw](https://github.com/LibreCAD/libdxfrw)**
