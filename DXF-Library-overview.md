@@ -23,7 +23,7 @@
   * **Documentation/Comment:** It has sufficient documentation and the code is well commented.
   * **Community Support:** The version maintained by QCAD is well maintained.
   * **DXF file support:** No issue found yet. It should support most of the 2D DXF files.
-  * **Additional information: ** According to the documentation, dxflib does not store any entities, only pass the supported entities found in the DXF file to OpenSCAD class.
+  * **Additional information:** According to the documentation, dxflib does not store any entities, only pass the supported entities found in the DXF file to OpenSCAD class.
 * **[BRL-CAD](https://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/src/conv/dxf/)**
   * **Documentation/Comment:** It contains basic documents and the code commented on average. 
   * **Community Support:** It's well maintained but it is the minor issue for BRL-CAD and they only focus on the part that is related to solid modeling.
