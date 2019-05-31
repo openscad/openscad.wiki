@@ -6,8 +6,8 @@
 | License | [GPL2](https://github.com/LibreCAD/libdxfrw/blob/master/COPYING) | [3-clause BSD license](https://bitbucket.org/Coin3D/dime/src/default/COPYING) | [GPL2 or greater](https://github.com/qcad/qcad/blob/master/src/3rdparty/dxflib/gpl-2.0greater.txt) | [v2.1 LGPL](https://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/COPYING) |
 | Programming Language | C++ | C++ | C++ | C++ |
 | Instructions on how to integrate the library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
-| Latest Version | v0.5.12 (2014) | ? | ? | ? |
-| In Debian | ? | ? | 3.17 | N/A |
+| Latest Version | v0.5.12 (2014) | 0.9.x? | ? | ? |
+| In Debian | No | 0.20111205-2.1 | 3.17 | N/A |
 | In MXE | No | No | No | N/A |
 | In Homebrew | ? | ? | 2.5 | N/A |
 
