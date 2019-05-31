@@ -20,7 +20,7 @@
   * **DXF file support:** No issue found yet. It should support most of the 3D DXF files.
   * **Additional information:**
 * **[dxflib](https://qcad.org/en/90-dxflib)**
-  * **Documentation/Comment:** It has sufficient documentation and the code is well commented.
+  * **Documentation/Comment:** It has sufficient documentation and the code is well commented. It even provides some [instructions](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) on how to integrate the library for both import and export.
   * **Community Support:** The version maintained by QCAD is well maintained.
   * **DXF file support:** No issue found yet. It should support most of the 2D DXF files.
   * **Additional information:** According to the documentation, dxflib does not store any entities, only pass the supported entities found in the DXF file to OpenSCAD class.
