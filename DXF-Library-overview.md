@@ -6,9 +6,9 @@
 | License | [GPL2](https://github.com/LibreCAD/libdxfrw/blob/master/COPYING) | [3-clause BSD license](https://bitbucket.org/Coin3D/dime/src/default/COPYING) | [GPL2 or greater](https://github.com/qcad/qcad/blob/master/src/3rdparty/dxflib/gpl-2.0greater.txt) | [v2.1 LGPL](https://sourceforge.net/p/brlcad/code/HEAD/tree/brlcad/trunk/COPYING) |
 | Programming Language | C++ | C++ | C++ | C++ |
 | Instructions on how to integrate the library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
-| In Debian | ? | ? | ? | ? |
-| In MXE | ? | ? | ? | ? |
-| In Homebrew | ? | ? | ? | ? |
+| In Debian | ? | ? | ? | N/A |
+| In MXE | ? | ? | ? | N/A |
+| In Homebrew | ? | ? | ? | N/A |
 
 *If we still can not found a library that supports both 2D and 3D, we have to choose two libraries for each of them. There is library support both 2D and 3D but it is written in python. According to Kintel, we do not have the plan to drag python into OpenSCAD.
 
