@@ -7,7 +7,7 @@
 | Programming Language | C++ | C++ | C++ | C++ |
 | Instructions on how to integrate the library | No | No | [Yes](https://ribbonsoft.com/doc/dxflib/2.5/reference/contents.html) | No |
 | Latest Version | v0.5.12 (2014) | 0.9.x? | 3.17 (2017) | 7.28.0 (2018) |
-| In Debian | No | 0.20111205-2.1 / coin3 4.0.0~CMake~6f54f1602475+ds1-2| 3.17 | N/A |
+| In Debian | No | 0.20111205-2.1 / coin3 4.0.0~~CMake~~6f54f1602475+ds1-2| 3.17 | N/A |
 | In MXE | No | coin 3.1.3 | No | N/A |
 | In Homebrew | No | No | 2.5 | N/A |
 
