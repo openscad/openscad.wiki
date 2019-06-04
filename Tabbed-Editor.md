@@ -1,5 +1,9 @@
 ## Ideas for the tabbed editor
 
+### Things to check
+
+* Make sure there's no issues when trying to open the same file twice (from same location - not sure we can/want detect links/symlinks...)
+
 ### if possible / feasible
 
 * Hide tab if only one file is open
