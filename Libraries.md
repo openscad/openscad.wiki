@@ -81,3 +81,9 @@
   * work in progress, but might not be finished - patches welcome!
   * [GNU LGPL]
   * https://github.com/bzed/openscad-flightcase
+
+* Move imported STL to origin:
+  * by lar3ry
+  * Comments welcome. Allows 
+  * [GNU LGPL]
+  * https://github.com/lar3ry/OpenSCAD---Move-STL-to-origin
