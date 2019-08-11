@@ -16,18 +16,34 @@ Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/
 # CircleCI [![CircleCI (master)](https://img.shields.io/circleci/project/github/openscad/openscad/master.svg?logo=circleci&logoColor=black&colorA=f9d72c&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
 URL: https://circleci.com/gh/openscad/workflows/openscad
 
-Docker based build for Windows application using MXE, configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml). Builds every commit and pull request, artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
+Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time. Artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
+
+## Windows
+
+Docker based build for Windows application using MXE.
 
 The CircleCI build of the main OpenSCAD repo uses the `mxe-{i686|x86_64}-deps` containers
 
 * gcc 7.3.0
-* using [openscad-snapshot-build](https://github.com/openscad/mxe/tree/openscad-snapshot-build) branch of the cloned MXE repo, currently with added `lib3mf` and `opencsg-1.4.2`
+* using [openscad-snapshot-build](https://github.com/openscad/mxe/tree/openscad-snapshot-build) branch of the cloned MXE repo, currently with added `lib3mf`, `opencsg-1.4.2` and `double-conversion`.
 
 The containers defined in the [docker-openscad](https://github.com/openscad/docker-openscad) repo, which are pushed to docker hub
 * `mxe-requirements` -> base Linux setup
 * `mxe-{i686|x86_64}-gcc` -> builds GCC, currently using plugins/gcc7
 * `mxe-{i686|x86_64}-deps` -> builds all OpenSCAD dependencies
 * `mxe-{i686|x86_64}-openscad` -> builds OpenSCAD application
+
+## Linux
+
+Docker based build for Linux/AppImage using base image `ubuntu:16.04`.
+
+The containers defined in the [docker-openscad](https://github.com/openscad/docker-openscad) repo, which are pushed to docker hub
+* `appimage-x86_64-base` -> base Linux setup + Qt5 updates from PPA + AppImage tools
+* `appimage-x86_64-openscad` -> builds OpenSCAD application
+
+## MacOS
+
+Build running on MacOS 10.13.6 with Xcode 10.1 using prerequisites installed via MacPorts and building all dependencies using [`macosx-build-dependencies.sh`](https://github.com/openscad/openscad/blob/scripts/macosx-build-dependencies.sh). To get reasonable build times, both MacPorts and Libraries are cached (and locked against their sha512 checksums).
 
 # AppVeyor [![AppVeyor (master)](https://img.shields.io/appveyor/ci/kintel/openscad/master.svg?logo=appveyor&logoColor=black&colorA=f9d72c&style=plastic)](https://ci.appveyor.com/project/kintel/openscad)
 URL: https://ci.appveyor.com/project/kintel/openscad
