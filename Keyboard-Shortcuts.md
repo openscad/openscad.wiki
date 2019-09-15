@@ -17,7 +17,7 @@
 |F4 |        |D_esign/R_eload and Preview||
 |F5 |        |D_esign/P_review||
 |F6 |        |D_esign/R_ender||
-|F7*|        |||
+|F7 |        |F_ile/Ex_port/Export as S_TL||
 |F8*|        |||
 |F9 |        |V_iew/Preview||
 |F10|        |V_iew/Surfaces||
