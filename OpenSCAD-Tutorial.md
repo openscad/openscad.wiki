@@ -1,5 +1,4 @@
-# Creating an OpenSCAD Tutorial
-*Notes related to the GSoD 2019 project*
+# Notes related to the GSoD 2019 project
 
 ***
 
