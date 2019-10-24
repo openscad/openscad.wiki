@@ -12,6 +12,7 @@
 - [ ] Introduction chapter
   - should give hints of good entry points depending on existing knowledge
 - [ ] Need some ideas for example designs
+  - `translate()` -> Hanoi tower
 - [ ] Move examples to github repo
   - Don't use Orthogonal view for screenshots
 - [ ] Make sure we mainly teach `$fa` and `$fs` in the examples
