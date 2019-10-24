@@ -13,3 +13,4 @@
 - [ ] Need some ideas for example designs
 - [ ] Move examples to github repo
   - Don't use Orthogonal view for screenshots
+- [ ] Make sure we mainly teach `$fa` and `$fs`
