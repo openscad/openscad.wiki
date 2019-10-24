@@ -6,6 +6,7 @@
 
 - Who is the target audience?
   - general introduction to openscad, no specific target audience
+- Do we want to have a section about model resolution (as related to performance)?
   
 ## ToDo
 - [ ] Introduction chapter
@@ -13,4 +14,4 @@
 - [ ] Need some ideas for example designs
 - [ ] Move examples to github repo
   - Don't use Orthogonal view for screenshots
-- [ ] Make sure we mainly teach `$fa` and `$fs`
+- [ ] Make sure we mainly teach `$fa` and `$fs` in the examples
