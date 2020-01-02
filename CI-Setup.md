@@ -5,7 +5,7 @@ Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/
 ## Ubuntu 16.04 LTS (xenial)
 * gcc 5.4.0
 * additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_16.04/)
-## Ubuntu 16.04 LTS (bionic)
+## Ubuntu 18.04 LTS (bionic)
 * gcc 7.4.0
 * additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_18.04/)
 ## MacOS 10.13.3 (High Sierra)
