@@ -51,5 +51,19 @@ URL: https://ci.appveyor.com/project/kintel/openscad
 Builds OpenSCAD on Windows via the MSYS2 environment and runs the test suite (currently lib3mf is disabled as there are no MSYS2 packages for lib3mf). Configured via [`appveyor.yml`](https://github.com/openscad/openscad/blob/master/appveyor.yml).
 The test results are uploaded as AppVeyor build artifacts, so on test failures the HTML can be downloaded and viewed locally.
 
+# FlatPak
+URL: https://github.com/flathub/org.openscad.OpenSCAD
+
+This has only the release version, no nightly builds. Github Repository is owned by the flathub organization, build and deployment is automatic.
+
+<a href="https://flathub.org/apps/details/org.openscad.OpenSCAD"><img src="https://flathub.org/assets/badges/flathub-badge-en.svg" width="160"></a>
+
+# Snap [![Snap Status](https://build.snapcraft.io/badge/openscad/openscad.svg)](https://build.snapcraft.io/user/openscad/openscad)
+URL: https://snapcraft.io/openscad-nightly
+
+This builds on [snapcraft.io](https://build.snapcraft.io/user/openscad/openscad) based on the [`snap/snapcraft.yaml`](https://github.com/openscad/openscad/blob/master/snap/snapcraft.yml) from master.
+
+<a href="https://snapcraft.io/openscad-nightly"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" width="160"></a>
+
 # Coverity Scan [![Coverity Scan](https://img.shields.io/coverity/scan/2510.svg?colorA=f9d72c&logoColor=black&style=plastic)](https://scan.coverity.com/projects/2510)
 Static code analysis based on commits to the `coverity_scan` branch. This branch is just manually tracking `master` currently.
