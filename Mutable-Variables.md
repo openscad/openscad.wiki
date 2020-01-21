@@ -1,3 +1,7 @@
+***
+**_This is proposal for a new feature of the OpenSCAD language, there's no implementation yet._**
+***
+
 # Mutable Variables in OpenSCAD
 
 A number of people have requested that we add mutable variables to OpenSCAD, so that traditional imperative programming idioms can be used. There is certainly a demand for this feature, and based on forum discussions, it would make the language easier to use for people who are trying to port standard geometric algorithms into OpenSCAD.
