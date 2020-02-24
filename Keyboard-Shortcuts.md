@@ -23,7 +23,7 @@
 |F10|        |V_iew/Surfaces||
 |F11|        |V_iew/Wireframe||
 |F12|        |V_iew/Thrown Together||
-|+  |C       |E_dit/Zoom In||
+|+  |C       |E_dit/Zoom In|ie font size|
 |-  |C       |E_dit/Zoom Out||
 |1  |C       |V_iew/Show Edges    ||
 |2  |C       |V_iew/Show Axis    ||
