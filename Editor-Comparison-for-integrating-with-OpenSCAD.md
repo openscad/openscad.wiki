@@ -1,3 +1,18 @@
+## [Idea openscad](https://github.com/ncsaba/idea-openscad)
+Plugin for idea (compatibility with all Jetbrains idea)
+* syntax highlighting
+* code autocompletion
+* formatting
+* brace completion
+* code folding support
+* structure views
+* code navigation
+* library support
+* error indicators
+* line numbers
+* show color marker
+* actions for opening OpenSCAD and exporting mode
+
 ## Qscintilla 
 * feasible to integrate
 * syntax highlighting
