@@ -7,8 +7,11 @@ qmake ... DEFINES+=CGAL_DISABLE_ROUNDING_MATH_CHECK
 ```
 which disables the check for rounding math support.
 
-## Enable clang with memory sanitizer
+## Enable clang build
+Link: [clang leak sanitizer](https://clang.llvm.org/docs/LeakSanitizer.html)
+
 Qmake ships a spec configured for clang, only the additional flags need to be added.
 ```
 qmake -spec linux-clang ... QMAKE_CXXFLAGS="-fsanitize=address" QMAKE_LFLAGS="-fsanitize=address"
 ```
+Optionally add `ASAN_OPTIONS=detect_leaks=1` when running the application.
