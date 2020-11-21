@@ -6,6 +6,7 @@
 * S - Shift
 * A - Alt
 * M - Ctrl on Mac (Windows/Meta key on others)
+* _  - in menus follows the menu-shortcut character, e.h. `V_iew/T_op` is `Alt+v` then `t`
 
 ## Menu Shortcuts
 
@@ -16,9 +17,9 @@
 |F3 |        |F_ile/R_eload#||
 |F4 |        |D_esign/R_eload and Preview||
 |F5 |        |D_esign/P_review||
-|F6 |        |D_esign/R_ender||
+|F6 |        |D_esign/Re_nder||
 |F7 |        |F_ile/Ex_port/Export as S_TL||
-|F8*|        |||
+|F8 |        |D_esign/3_D Print||
 |F9 |        |V_iew/Preview||
 |F10|        |V_iew/Surfaces||
 |F11|        |V_iew/Wireframe||
@@ -28,20 +29,20 @@
 |1  |C       |V_iew/Show Edges    ||
 |2  |C       |V_iew/Show Axis    ||
 |3  |C       |V_iew/Show Crosshairs    ||
-|4  |C       |V_iew/Top||
-|5  |C       |V_iew/Bottom||
-|6  |C       |V_iew/Left||
-|7  |C       |V_iew/Right||
-|8  |C       |V_iew/Front||
-|9  |C       |V_iew/Back||
-|0  |C       |V_iew/Diagonal||
-|V  |CS      |V_iew/View All||
-|A  |C       |does Select A_ll|should add to menu|
+|4  |C       |V_iew/T_op||
+|5  |C       |V_iew/B_ottom||
+|6  |C       |V_iew/L_eft||
+|7  |C       |V_iew/R_ight||
+|8  |C       |V_iew/F_ront||
+|9  |C       |V_iew/Back_||
+|0  |C       |V_iew/D_iagonal||
+|A  |C       |does Select A_ll|should add to context menu|
 |B* ||||
 |C  |C       |E_dit/C_opy||
 |C  |CS      |E_dit/Copy viewport imag_e|
 |D  |C       |E_dit/Co_mment|Overridden by Scintilla|
 |D  |CS      |E_dit/Uncom_ment||
+|E  |C       |E_dit/Use Sel_ection for Find|
 |F  |C       |E_dit/Find...||
 |F  |CA      |E_dit/Find and Replace...|is different pattern to other keys, maybe should be CS-F?|
 |G  |C       |E_dit/Find Next||
@@ -55,7 +56,7 @@
 |M*||||
 |N  |C       |F_ile/N_ew||
 |O  |C       |F_ile/O_pen...||
-|P  |C       ||Used to be View/Center, reserved for Print|
+|P  |C       ||Used to be View/Center in 2013.06, reserved for Print|
 |Q  |C       |F_ile/Q_uit||
 |R  |C       |F_ile/R_eload||
 |S  |C       |F_ile/S_ave||
@@ -63,13 +64,14 @@
 |T  |C       |E_dit/Copy Viewport Transla_tion|Overridden by Scintilla|
 |U*||||
 |V  |C       |E_dit/P_aste||
-|W  |C       |F_ile/Close||
+|V  |CS      |V_iew/View All||
+|W  |C       |F_ile/C_lose||
 |X  |C       |E_dit/Cut_||
 |Y*||||
 |Z  |C       |E_dit/U_ndo||
 |Z  |CS      |E_dit/R_edo|Overridden by Scintilla on some platforms|
-|]  |C       |View/Zoom In||
-|[  |C       |View/Zoom Out||
+|]  |C       |V_iew/Zoom In||
+|[  |C       |V_iew/Zoom Out||
 
 ## Editor Shortcuts
 
