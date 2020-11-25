@@ -36,6 +36,7 @@
 |8  |C       |V_iew/F_ront||
 |9  |C       |V_iew/Back_||
 |0  |C       |V_iew/D_iagonal||
+|0  |CS      |V_iew/Ce_nter||
 |A  |C       |does Select A_ll|should add to context menu|
 |B* ||||
 |C  |C       |E_dit/C_opy||
