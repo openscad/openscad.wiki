@@ -1,4 +1,16 @@
 # Developer Notes
+## CMake
+### Debugging
+
+Enable debug for the lookup process for packages and libraries
+```
+-DCMAKE_FIND_DEBUG_MODE=ON
+```
+It's possible to enable full tracing of the `cmake` execution for specific input files with an extra option to expand variable names to actual values with an additional flag
+```
+--trace-source=CMakeLists.txt --trace-source=FindOpenCSG.cmake --trace-expand
+```
+
 ## Valgrind support
 Valgrind does not support the rounding math flags required by CGAL, so running normal OpenSCAD builds with `valgrind` is not possible.
 In cases where potential CGAL issues are not relevant, it's possible to build with
