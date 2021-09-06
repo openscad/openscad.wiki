@@ -55,3 +55,12 @@ Declaring functions as experimental works essentially the same as with modules, 
       "textmetrics(text, size, font, direction, language, script, halign, valign, spacing) -> object",
     });
 ```
+
+### Other code
+
+If the experimental features is not a built-in module or function, the status can be checked via the `Feature` object.
+```
+  if (Feature::ExperimentalLazyUnion.is_enabled()) {
+    ...
+  }
+```
