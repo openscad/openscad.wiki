@@ -4,9 +4,11 @@ Note that it's not the intention to completely hide experimental features when d
 
 ## How does it work from user perspective
 
-The preferences dialog of the development snapshot builds has an additional tab called `Features` which lists all available experimental features with a checkbox to enable/disable this feature.
+The preferences dialog of the development snapshot builds has an additional tab called `Features` which lists all available experimental features with a checkbox to enable/disable this feature. This setting works *only* in GUI mode.
 
-From command line experimental features can be enabled via the `--enable` option.
+[[images/preferences-features.png]]
+
+From command line experimental features can be enabled via the `--enable` option. This option does *not* work in GUI mode.
 
 ## Defining a new experimental feature
 
