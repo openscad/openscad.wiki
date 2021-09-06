@@ -1,3 +1,26 @@
+# Overview
+
+Core and starting point of everything is obviously the github repository. Check-in and creation of pull requests triggers a number of automatic actions in various connected external systems:
+
+* OBS (OpenSuSE build service)
+  - Development snapshot builds based on `master` branch
+  - Debian (*.deb)
+  - Ubuntu (*.deb)
+  - OpenSuSE (*.rpm)
+  - Fedora (*.rpm)
+* Circle CI
+  - Development snapshot builds for `master` branch and pull requests
+  - Windows 32bit/64bit (on push / pull request)
+  - Linux AppImage 64bit (on push / pull request)
+  - MacOS (on schedule, due to build time limitations)
+* Github CI
+  - Test suite runs for `master` branch and pull requests
+  - Windows / MSYS2
+  - Linux / 18.04, 20.04
+  - MacOS / homebrew
+* Travis (disabled currently due to travis-ci.org being closed)
+* AppVeyor (removed due to build issues with MSYS2)
+
 # Travis [![Travis (master)](https://img.shields.io/travis/openscad/openscad/master.svg?logo=travis&logoColor=black&colorA=f9d72c&style=plastic)](https://travis-ci.org/openscad/openscad/)
 URL: https://travis-ci.org/openscad/openscad
 
