@@ -29,7 +29,7 @@ textmetrics=true
 
 ### Modules
 
-For modules, the feature just needs to be added to the BuiltinModule constructor call, the normal definition for `assert` looks like
+For modules, the feature just needs to be added to the `BuiltinModule` constructor call, the normal definition for `assert` looks like
 ```
   Builtins::init("assert", new BuiltinModule(builtin_assert),
     {
@@ -39,9 +39,19 @@ For modules, the feature just needs to be added to the BuiltinModule constructor
 ```
 adding the feature will mark it experimental, issuing a warning if it's called while the feature is disabled.
 ```
-  Builtins::init("assert", new BuiltinModule(builtin_assert, Feature::ExperimentalAssertExpression,
+  Builtins::init("assert", new BuiltinModule(builtin_assert, &Feature::ExperimentalAssertExpression,
     {
       "assert(boolean)",
       "assert(boolean, string)",
+    });
+```
+
+### Functions
+
+Declaring functions as experimental works essentially the same as with modules, by adding the feature to the `BuiltinFunction` constructor call.
+```
+  Builtins::init("textmetrics", new BuiltinFunction(&builtin_textmetrics, &Feature::ExperimentalTextMetricsFunctions),
+    {
+      "textmetrics(text, size, font, direction, language, script, halign, valign, spacing) -> object",
     });
 ```
