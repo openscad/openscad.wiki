@@ -64,3 +64,22 @@ If the experimental features is not a built-in module or function, the status ca
     ...
   }
 ```
+
+## Test suite
+
+The test suite normally builds with experimental features enabled, but test cases are run without the `--enable` flag set.
+
+If there are test cases for experimental features, the associated `--enable` flag needs to be added to the `CMakeLists.txt` file in the `tests` foder
+```
+  if (${EXPERIMENTAL_TEST} EQUAL -1)
+    set(EXPERIMENTAL_OPTION "")
+  else()
+    # add global experimental options here
+    set(EXPERIMENTAL_OPTION ${EXPERIMENTAL_OPTION} "--enable=lazy-union" "--enable=textmetrics")
+  endif()
+```
+and the test case needs to be flagged as experimental
+```
+  experimental_tests(dumptest_text-metrics)
+```
+There is usually no more separation, the normal run has no experimental features enabled, the test run flagged as experimental gets all the currently available experimental features enabled (as defined in the `EXPERIMENTAL_OPTION` shown above).
