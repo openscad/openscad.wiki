@@ -1,5 +1,7 @@
 Experimental features are meant to give early access to new or changed functionality while the features are still not fully committed. This means there can still be changes to input parameters, output results or anything related to the functionality. It might even happen the feature is never published in a release, although that is not the intention.
 
+Note that it's not the intention to completely hide experimental features when disabled or in a release build. The main effect is to make it unavailable for use. The code is still compiled and part of the application and certain parts of experimental features may still be in effect (e.g. changes to the language parser).
+
 ## How does it work from user perspective
 
 The preferences dialog of the development snapshot builds has an additional tab called `Features` which lists all available experimental features with a checkbox to enable/disable this feature.
@@ -21,4 +23,25 @@ The first string is the key used in the `--enable` command line option and the U
 ```
 [feature]
 textmetrics=true
+```
+
+## Marking code as experimental
+
+### Modules
+
+For modules, the feature just needs to be added to the BuiltinModule constructor call, the normal definition for `assert` looks like
+```
+  Builtins::init("assert", new BuiltinModule(builtin_assert),
+    {
+      "assert(boolean)",
+      "assert(boolean, string)",
+    });
+```
+adding the feature will mark it experimental, issuing a warning if it's called while the feature is disabled.
+```
+  Builtins::init("assert", new BuiltinModule(builtin_assert, Feature::ExperimentalAssertExpression,
+    {
+      "assert(boolean)",
+      "assert(boolean, string)",
+    });
 ```
