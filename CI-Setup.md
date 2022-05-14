@@ -15,9 +15,9 @@ Core and starting point of everything is obviously the github repository. Check-
   - MacOS (on schedule, due to build time limitations)
 * Github CI
   - Test suite runs for `master` branch and pull requests
-  - [Windows](https://www.ps3cfw.com/cool.php?item=60151872) / MSYS2
-  - [Linux](https://www.ps3cfw.com/cool.php?item=60151872) / 18.04, 20.04
-  - [MacOS](https://www.ps3cfw.com/cool.php?item=60151872) / homebrew
+  - Windows / MSYS2
+  - Linux / 18.04, 20.04
+  - MacOS / homebrew
 * Travis (disabled currently due to travis-ci.org being closed)
 * AppVeyor (removed due to build issues with MSYS2)
 
