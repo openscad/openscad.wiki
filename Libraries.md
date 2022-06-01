@@ -87,3 +87,8 @@
   * Comments welcome. Allows 
   * [GNU LGPL]
   * https://github.com/lar3ry/OpenSCAD---Move-STL-to-origin
+
+* Waterman Polyhedra (http://paulbourke.net/geometry/waterman/):
+  * by Sekenre
+  * [MPL 2.0]
+  * https://github.com/Sekenre/Waterman
