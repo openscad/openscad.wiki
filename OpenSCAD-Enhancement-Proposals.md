@@ -12,3 +12,4 @@ This is supposed to be better than a simple feature request in the issue tracker
 * [[OEP4: Unwrap Operator]]
 * [[OEP5: Unified Naming]]
 * [[OEP6: Better Error Reporting]]
+* [[OEP7: Unifying Objects with Geometry-as-data]]
