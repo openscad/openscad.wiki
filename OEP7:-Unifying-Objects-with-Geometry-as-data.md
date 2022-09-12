@@ -52,9 +52,9 @@
   * `add(...as above...);`
 * Note that although I say "to the model", this would really add to the CSG tree currently being constructed... which might itself be part of an object construction.
 
-## Rendering such an object into data
+## Rendering such an object into mesh data
 * Given `rx = render(x);`:
-  * Maybe colored-polyhedron representation
+  * Maybe represent mesh as colored-polyhedron representation
 
         [
             {
@@ -68,12 +68,12 @@
 * Note that this allows for returning several individually-colored polyhedra.
 
 
-## Adding a rendered object to the model
-* Probably as for adding a CSG tree, no matter which representation is chosen for rendered objects.
+## Adding a rendered mesh to the model
+* Probably as for adding a CSG tree, no matter which representation is chosen for rendered meshes.
 
 ## Comments
 * Note that the *only* syntax added is the ability to use { … } as an expression.  The contents of the expression are standard top-level assignment/module-invocation syntax, and once constructed the value is an object value and can be handled like any other object value.
-* Maybe x = { cube(10); } directly yields colored rendered polyhedra, without a visible intermediate CSG stage.  Maybe that is a later evolution, when multi-color rendering is supported.  At that point, render(x) would not be necessary.
+* Maybe x = { cube(10); } directly yields mesh data, without a visible intermediate CSG stage.  Maybe that is a later evolution, when multi-color rendering is supported.  At that point, render(x) would not be necessary.
 
 
 ## Related features
