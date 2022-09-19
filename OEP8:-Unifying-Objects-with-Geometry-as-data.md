@@ -68,7 +68,7 @@ These are mostly orthogonal or additional to the features above, but are sometim
   * `x.m` is a module.
   * `x.f(...)` or `x.m(...)` would pass `$this=x` to `f` or `m`, so that `f` or `m` can refer to the object that it was called on.
 
-** Historical notes
+### Historical Notes Follow.  Nothing below this is part of the current proposal.
 ### CSG tree
 IMPORTANT:  Following is retained for history only; current thinking is that the CSG tree is opaque and the program cannot inspect it.
 * Ignoring how you get to the CSG tree from the created object.
