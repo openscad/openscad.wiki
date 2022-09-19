@@ -52,39 +52,9 @@
   * An alternate illustration of a function constructing an object containing the same cubes.
 * Other dynamic construction options involving string-defined keys or additional support for another comprehension type are deferred to the formation of a proper dictionary type, where this would be more suitable.
 
-## Adding such an object to the model:
-* Given `x = { ... };`, add it to the model via
-  * `render(x);`
-* Previous ideas:
-  * `import(x);`
-  * `import(x.something);`
-  * `import(something(x));`
-  * `add(...as above...);`
-* Note that although I say "to the model", this would really add to the CSG tree currently being constructed... which might itself be part of an object construction.
-
-## Rendering such an object into mesh data
-* Given `rx = render(x);`:
-  * Maybe represent mesh as colored-polyhedron representation
-
-        [
-            {
-                color="...";
-                // as for polyhedra
-                points=[...];
-                faces=[...];
-            }
-        ]
-
-* Note that this allows for returning several individually-colored polyhedra.
-
-
-## Adding a rendered mesh to the model
-* Probably as for adding a CSG tree, no matter which representation is chosen for rendered meshes.
-
 ## Comments
 * Note that the *only* syntax added is the ability to use { … } as an expression.  The contents of the expression are standard top-level assignment/module-invocation syntax, and once constructed the value is an object value and can be handled like any other object value.
 * Maybe x = { cube(10); } directly yields mesh data, without a visible intermediate CSG stage.  Maybe that is a later evolution, when multi-color rendering is supported.  At that point, render(x) would not be necessary.
-
 
 ## Related features
 These are mostly orthogonal or additional to the features above, but are sometimes tied together in people’s ideas.
@@ -92,16 +62,11 @@ These are mostly orthogonal or additional to the features above, but are sometim
 * `m = module(parameters) {...};`
   * m is a reference to that module, can be invoked like so:
   * `m(arguments);`
-* `m = module(parameters) mod(...) mod(...);`
-  * Conventional module syntax would say that the braces are not required if there’s only one module chain, but I worry that parsing will be problematic in the expression context.
-* *Maybe* it would be possible to introspect m - e.g., to determine the number of arguments that it expects, the names of the arguments, or the default values.  But only maybe.
-
-### Object-oriented function or module call
+* Note that module literals critically differ from object literals in their handling of dynamically scoped special variables, as the object literal is evaluated at the moment of creation and becomes an immutable, while a module literal optionally receives parameters and thus must be newly evaluated each time it is invoked, operating in the dynamic scope at which it is evaluated.
 * `x = { f = function () …; m = module () …; };`
   * `x.f` is a function.
   * `x.m` is a module.
   * `x.f(...)` or `x.m(...)` would pass `$this=x` to `f` or `m`, so that `f` or `m` can refer to the object that it was called on.
-
 
 ** Historical notes
 ### CSG tree
