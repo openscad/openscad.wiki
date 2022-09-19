@@ -45,22 +45,7 @@
   * `ocomb.b` == 3
   * `ocomb;` produces `cube(10); sphere(5);` as if by implicit union.
   * Note that if `o1` and `o2` were to have identical variable names, this would warn as if by redefinition of a variable.  The solution of `ogeometryonly = { o1; o2; }` remains available to combine object geometries without their variables, or `each` can be used on only one to select the variables of only a single component object.
-* `o = object(v, …)`
-  * Where `v` can be
-    * name-value pair:  `name=value`
-    * array with one name-value pair:  `[ name, value ]`
-    * array with several name-value pairs:  `[ [ name, value ], … ]`
-    * Object
-  * The result is an object that is the union of all of its arguments.
-  * If a member is mentioned more than once, the last one wins.
-  * A value of `undef` is allowed.
-    * Should it yield a member with a value of `undef`, or should it remove the member? I prefer removing, unless there’s another syntax for that.  That seems more useful and less confusing.
-* Not clear exactly how this interacts with geometry
-  * If geometry is just a member, then that answers the question; last geometry wins.
-* Note that this offers two features over basic {...} object construction:
-  * Member names can be calculated strings.
-  * Allows creating modified copies of objects.
-* Concern:  if the member name is not suitable as an identifier, it is not clear what form `str(obj)` or `echo(obj)` would use.
+* Other dynamic construction options involving string-defined keys or additional support for another comprehension type are deferred to the formation of a proper dictionary type, where this would be more suitable.
 
 ## Adding such an object to the model:
 * Given `x = { ... };`, add it to the model via
