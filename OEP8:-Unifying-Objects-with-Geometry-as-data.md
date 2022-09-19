@@ -37,7 +37,7 @@
   * Note that the internally declared `size` was accessible within the object in the call to cube, following existing patterns of local value access within a scope.
   * `f(10);` is a syntax error, or calls another existing module unwisely called `f`, because this was not a function call context.  Note that this is not a permitted method of producing the `cube(12);` because standard OpenSCAD syntax does not permit calling a function in this manner.  This object proposal does not alter this existing behavior.
 
-## Dynamic Construction
+## Dynamic Functionality
 * `o1 = { a=2; cube(10); }`
 * `o2 = { b=3; sphere(5); }`
 * `ocomb = { each o1; each o2; }`
@@ -50,11 +50,13 @@
   * Note here that `each` places CubeLine into a value context, and thus it is a valid function call.
 * `function CubeLine2(N=10) N <= 0 ? {} : let(rec = CubeLine(N-1)) { cube(4); translate([8,0,0]) rec; }`
   * An alternate illustration of a function constructing an object containing the same cubes.
-* Other dynamic construction options involving string-defined keys or additional support for another comprehension type are deferred to the formation of a proper dictionary type, where this would be more suitable.
+* Because the internals of objects generally follow standard top-level expression syntax, the presence of `each` to expand an object within an object should apply outside of objects as well.  Therefore, as an example:
+  * `module Foo(obj) { each obj; cube(size); }` produces a module Foo which will produce a cube of obj.size if obj has a member size, or warning about no size variable otherwise.  Any geometries defined within the passed in obj will also become part of the geometry produced by module Foo.
+* Other dynamic construction or dynamic access options involving string-defined keys, construction from lists, or additional support for another comprehension type are deferred to the formation of a proper dictionary type, where this would be more suitable.
 
 ## Comments
-* Note that the *only* syntax added is the ability to use { … } as an expression.  The contents of the expression are standard top-level assignment/module-invocation syntax, and once constructed the value is an object value and can be handled like any other object value.
-* Maybe x = { cube(10); } directly yields mesh data, without a visible intermediate CSG stage.  Maybe that is a later evolution, when multi-color rendering is supported.  At that point, render(x) would not be necessary.
+* Note that the *only* syntax added is the ability to use { … } as an expression, and the expansion of objects with `each`.  The contents of the { … } expression follow standard top-level assignment/module-invocation syntax, and once constructed the value is an object value and can be handled like any other object value.
+
 
 ## Related features
 These are mostly orthogonal or additional to the features above, but are sometimes tied together in people’s ideas.
