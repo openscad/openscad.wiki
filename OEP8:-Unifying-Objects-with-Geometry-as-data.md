@@ -45,6 +45,11 @@
   * `ocomb.b` == 3
   * `ocomb;` produces `cube(10); sphere(5);` as if by implicit union.
   * Note that if `o1` and `o2` were to have identical variable names, this would warn as if by redefinition of a variable.  The solution of `ogeometryonly = { o1; o2; }` remains available to combine object geometries without their variables, or `each` can be used on only one to select the variables of only a single component object.
+* `function CubeLine1(N=10) N <= 0 ? {} : { translate([N*8,0,0]) cube(4); each CubeLine(N-1); }`
+  * An illustration of a function recursively production an object containing by default 10 cubes spaced along the x direction.
+  * Note here that `each` places CubeLine into a value context, and thus it is a valid function call.
+* `function CubeLine2(N=10) N <= 0 ? {} : let(rec = CubeLine(N-1)) { cube(4); translate([8,0,0]) rec; }`
+  * An alternate illustration of a function constructing an object containing the same cubes.
 * Other dynamic construction options involving string-defined keys or additional support for another comprehension type are deferred to the formation of a proper dictionary type, where this would be more suitable.
 
 ## Adding such an object to the model:
