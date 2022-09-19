@@ -18,13 +18,24 @@
     * `x;` places a `cube(10);` at that location in the model.
     * `data = render(x);` obtains the rendered bounding box and mesh data.
 * `x = { function f() ... }`
-  * not clear, maybe `x.f` is a function, or maybe nothing since it is neither an assignment nor geometry.  The object construction itself *would* be able to use `f`, but nothing about `f` per se would be returned.
+  * To Be Decided (TBD), this either:
+    * Is a syntax error.  (This is the simplest default for implementation, and could be optionally modified later if a use-case arises.)
+    * Declares a private function f accessible from only within the object literal, but which cannot be accessed as x.f because it is not a reference value in the context.
 * `x = { module m() { ... } }`
-  * not clear, maybe `x.m` is in some sense a module, or again maybe nothing since it is neither an assignment nor geometry.  The object construction itself *would* be able to use `m`, but nothing about `m` per se would be returned.
-* `x = { a = { ... }; f = function () ...; }`
+  * To Be Decided (TBD), this either:
+    * Is a syntax error.  (This is the simplest default for implementation, and could be optionally modified later if a use-case arises.)
+    * Declares a private module m accessible from only within the object literal, but which cannot be accessed as x.m because it is not a reference value in the context.
+* `x = { a = { b=2; cube(10); }; f = function (x) x+5; }`
   * Note that object construction can embed object construction or function references, because they are just expressions.
-* `function f() { ... }`
+  * `x.a;` produces a `cube(10);`
+  * `x;` produces NO geometry, because it does not contain any.  It only contains an object reference which itself could produce geometry.
+  * `x.a.b` == 2
+  * `echo(x.f(3));` will echo `8`.
+* `function f(x) { size=x+2; cube(size); }`
   * Note that a function can return a constructed object, because it is just an expression.
+  * `obj = f(10); obj;` produces a `cube(12);` from the `obj;` statement after the first semicolon, and has `obj.size` == 12.
+  * Note that the internally declared `size` was accessible within the object in the call to cube, following existing patterns of local value access within a scope.
+  * `f(10);` is a syntax error, or calls another existing module unwisely called `f`, because this was not a function call context.  Note that this is not a permitted method of producing the `cube(12);` because standard OpenSCAD syntax does not permit calling a function in this manner.  This object proposal does not alter this existing behavior.
 
 ## Dynamic Construction
 * `o = object(v, …)`
