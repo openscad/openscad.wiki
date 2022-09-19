@@ -4,17 +4,19 @@
   * `x.b` == 3
 * `x = { cube(10); };`
   * Note that this does *not* add a cube to the model.  It constructs an object that represents a cube.  That object might or might not later be added to the model (see below).
-  * Perhaps the geometry is in a reserved member:
-    * `x.something` == CSG tree
-    * Maybe something is “geometry”, or “\_geometry”, or just “\_”.
-  * or perhaps the geometry is hidden and can be extracted with a function:
-    * `something(x)` == CSG tree
-  * But:  if it’s hidden, you can’t construct one manually.
-  * Tentative thinking is that the geometry is opaque.  Whether it is separately accessible (via x.something or something(x)), and then the result is opaque, is not clear.
+  * Geometry will be accessible in only two ways:
+    * A declarative statement of the object adds the geometry in the object to the model:
+      * `x;` is equivalent to having placed `cube(10);` at that location.
+      * `translate([5, 0, 0]) x;` operates as expected, being equivalent in this case to `translate([5, 0, 0]) cube(10);`
+    * Data regarding the object's geometry will be accessible with:
+      * `data = render(x);`
+      * `data = render({ sphere(5); });` would be an inline declaration of an object literal with its data directly accessed.
+      * Note that this proposal modifies the proposal of [https://github.com/openscad/openscad/pull/3956 PR#3956], turning the `data = render() cube(10);` syntax into one in which there is now a function named render which receives objects as values, and returns the data describing their geometry.  The returned `data` will be an object containing bounding box information and mesh information such as points and faces (3D) or paths (2D), with the format of this returned object deferred to the linked PR.  The intent of this returned information is that it could be processed during further calculation steps for use of the values, or passed to polyhedron/polygon in identical or modified form.
 * `x = { a = 2; cube(10); }`
-  * You can do both:
+  * You can access both:
     * `x.a` == 2
-    * `x.something` or `something(x)` == CSG tree
+    * `x;` places a `cube(10);` at that location in the model.
+    * `data = render(x);` obtains the rendered bounding box and mesh data.
 * `x = { function f() ... }`
   * not clear, maybe `x.f` is a function, or maybe nothing since it is neither an assignment nor geometry.  The object construction itself *would* be able to use `f`, but nothing about `f` per se would be returned.
 * `x = { module m() { ... } }`
