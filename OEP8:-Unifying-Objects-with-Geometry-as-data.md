@@ -38,6 +38,13 @@
   * `f(10);` is a syntax error, or calls another existing module unwisely called `f`, because this was not a function call context.  Note that this is not a permitted method of producing the `cube(12);` because standard OpenSCAD syntax does not permit calling a function in this manner.  This object proposal does not alter this existing behavior.
 
 ## Dynamic Construction
+* `o1 = { a=2; cube(10); }`
+* `o2 = { b=3; sphere(5); }`
+* `ocomb = { each o1; each o2; }`
+  * `ocomb.a` == 2
+  * `ocomb.b` == 3
+  * `ocomb;` produces `cube(10); sphere(5);` as if by implicit union.
+  * Note that if `o1` and `o2` were to have identical variable names, this would warn as if by redefinition of a variable.  The solution of `ogeometryonly = { o1; o2; }` remains available to combine object geometries without their variables, or `each` can be used on only one to select the variables of only a single component object.
 * `o = object(v, …)`
   * Where `v` can be
     * name-value pair:  `name=value`
