@@ -31,7 +31,7 @@
   * `x;` produces NO geometry, because it does not contain any.  It only contains an object reference which itself could produce geometry.
   * `x.a.b` == 2
   * `echo(x.f(3));` will echo `8`.
-* `function f(x) { size=x+2; cube(size); }`
+* `function f(x) = { size=x+2; cube(size); }`
   * Note that a function can return a constructed object, because it is just an expression.
   * `obj = f(10); obj;` produces a `cube(12);` from the `obj;` statement after the first semicolon, and has `obj.size` == 12.
   * Note that the internally declared `size` was accessible within the object in the call to cube, following existing patterns of local value access within a scope.
