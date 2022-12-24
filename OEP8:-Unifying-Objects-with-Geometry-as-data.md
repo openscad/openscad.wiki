@@ -7,6 +7,10 @@
   * Geometry will be accessible in only two ways:
     * A declarative statement of the object adds the geometry in the object to the model:
       * `x;` is equivalent to having placed `cube(10);` at that location.
+        * Also `a[i];`, `o.member;`, and `(expr);`, and combinations.
+        * But *not* `f(args);`; function calls must be embedded in an expression because otherwise f(a)(b) could be either
+          * a function call f that takes arguments a, that returns a function reference that takes arguments b, that returns geometry, or
+          * a module call f that takes arguments a, with child geometry b.
       * `translate([5, 0, 0]) x;` operates as expected, being equivalent in this case to `translate([5, 0, 0]) cube(10);`
     * Data regarding the object's geometry will be accessible with:
       * `data = render(x);`
