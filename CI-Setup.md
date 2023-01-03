@@ -13,7 +13,7 @@ Core and starting point of everything is obviously the github repository. Check-
   - Windows 32bit/64bit (on push / pull request)
   - Linux AppImage 64bit (on push / pull request)
   - WASM (on push / pull request)
-  - MacOS (on schedule, due to build time limitations)
+  - MacOS Intel/Apple silicon (on schedule, due to build time limitations)
 * **Github CI**
   - Test suite runs for `master` branch and pull requests
   - Windows / MSYS2
