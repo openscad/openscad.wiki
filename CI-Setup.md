@@ -53,12 +53,6 @@ The containers defined in the [docker-openscad](https://github.com/openscad/dock
 
 Build running on MacOS 10.13.6 with Xcode 10.1 using prerequisites installed via MacPorts and building all dependencies using [`macosx-build-dependencies.sh`](https://github.com/openscad/openscad/blob/scripts/macosx-build-dependencies.sh). To get reasonable build times, both MacPorts and Libraries are cached (and locked against their sha512 checksums).
 
-# AppVeyor [![AppVeyor (master)](https://img.shields.io/appveyor/ci/kintel/openscad/master.svg?logo=appveyor&logoColor=black&colorA=f9d72c&style=plastic)](https://ci.appveyor.com/project/kintel/openscad)
-URL: https://ci.appveyor.com/project/kintel/openscad
-
-Builds OpenSCAD on Windows via the MSYS2 environment and runs the test suite (currently lib3mf is disabled as there are no MSYS2 packages for lib3mf). Configured via [`appveyor.yml`](https://github.com/openscad/openscad/blob/master/appveyor.yml).
-The test results are uploaded as AppVeyor build artifacts, so on test failures the HTML can be downloaded and viewed locally.
-
 # FlatPak
 URL: https://github.com/flathub/org.openscad.OpenSCAD
 
@@ -76,19 +70,27 @@ This builds on [snapcraft.io](https://build.snapcraft.io/user/openscad/openscad)
 # Coverity Scan [![Coverity Scan](https://img.shields.io/coverity/scan/2510.svg?colorA=f9d72c&logoColor=black&style=plastic)](https://scan.coverity.com/projects/2510)
 Static code analysis based on commits to the `coverity_scan` branch. This branch is just manually tracking `master` currently.
 
+# Old CI Builds
 
-# Travis
+## Travis
 URL: https://travis-ci.org/openscad/openscad
 
 Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/.travis.yml) in the github repo. Builds all commits and pull requests.
-## Ubuntu 16.04 LTS (xenial)
+### Ubuntu 16.04 LTS (xenial)
 * gcc 5.4.0
 * additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_16.04/)
-## Ubuntu 18.04 LTS (bionic)
+### Ubuntu 18.04 LTS (bionic)
 * gcc 7.4.0
 * additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_18.04/)
-## MacOS 10.13.3 (High Sierra)
+### MacOS 10.13.3 (High Sierra)
 * toolchain is Xcode-9.4.1
 * build is using Homebrew
 * additional repo with lib3mf from [homebrew-tap](https://github.com/openscad/homebrew-tap)
+
+## AppVeyor [![AppVeyor (master)](https://img.shields.io/appveyor/ci/kintel/openscad/master.svg?logo=appveyor&logoColor=black&colorA=f9d72c&style=plastic)](https://ci.appveyor.com/project/kintel/openscad)
+URL: https://ci.appveyor.com/project/kintel/openscad
+
+Builds OpenSCAD on Windows via the MSYS2 environment and runs the test suite (currently lib3mf is disabled as there are no MSYS2 packages for lib3mf). Configured via [`appveyor.yml`](https://github.com/openscad/openscad/blob/master/appveyor.yml).
+The test results are uploaded as AppVeyor build artifacts, so on test failures the HTML can be downloaded and viewed locally.
+
 
