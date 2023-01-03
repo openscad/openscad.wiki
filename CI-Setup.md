@@ -2,29 +2,32 @@
 
 Core and starting point of everything is obviously the github repository. Check-in and creation of pull requests triggers a number of automatic actions in various connected external systems:
 
-* OBS (OpenSuSE build service)
+* **OBS (OpenSuSE build service)**
   - Development snapshot builds based on `master` branch
   - Debian (*.deb)
   - Ubuntu (*.deb)
   - OpenSuSE (*.rpm)
   - Fedora (*.rpm)
-* Circle CI
+* **Circle CI**
   - Development snapshot builds for `master` branch and pull requests
   - Windows 32bit/64bit (on push / pull request)
   - Linux AppImage 64bit (on push / pull request)
+  - WASM (on push / pull request)
   - MacOS (on schedule, due to build time limitations)
-* Github CI
+* **Github CI**
   - Test suite runs for `master` branch and pull requests
   - Windows / MSYS2
   - Linux / 18.04, 20.04
   - MacOS / homebrew
-* Travis (disabled currently due to travis-ci.org being closed)
-* AppVeyor (removed due to build issues with MSYS2)
+* ~~Travis (disabled currently due to travis-ci.org being closed)~~
+* ~~AppVeyor (removed due to build issues with MSYS2)~~
 
 # CircleCI [![CircleCI (master)](https://img.shields.io/circleci/build/github/openscad/openscad?logo=circleci&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
 URL: https://app.circleci.com/pipelines/github/openscad/openscad
 
-Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time. Artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
+Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time.
+
+Artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
 
 ## Windows
 
@@ -51,7 +54,11 @@ The containers defined in the [docker-openscad](https://github.com/openscad/dock
 
 ## MacOS
 
-Build running on MacOS 10.13.6 with Xcode 10.1 using prerequisites installed via MacPorts and building all dependencies using [`macosx-build-dependencies.sh`](https://github.com/openscad/openscad/blob/scripts/macosx-build-dependencies.sh). To get reasonable build times, both MacPorts and Libraries are cached (and locked against their sha512 checksums).
+Builds can also be manually triggered by pushing to a branch named `*-macos`.
+
+The build is using prerequisites installed via Homebrew and building all dependencies using [`macosx-build-dependencies.sh`](https://github.com/openscad/openscad/blob/scripts/macosx-build-dependencies.sh).
+
+This build script doesn't know about package inter-dependencies. If we update core packages, we may need to trigger a clean rebuild of dependencies by also updating the [`MACOS_CACHE_VERSION` CircleCI environment variable](https://app.circleci.com/settings/project/github/openscad/openscad/environment-variables). Usually this is done by increasing the sequence number in the variable.
 
 # FlatPak
 URL: https://github.com/flathub/org.openscad.OpenSCAD
