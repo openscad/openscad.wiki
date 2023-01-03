@@ -21,8 +21,8 @@ Core and starting point of everything is obviously the github repository. Check-
 * Travis (disabled currently due to travis-ci.org being closed)
 * AppVeyor (removed due to build issues with MSYS2)
 
-# CircleCI [![CircleCI (master)](https://img.shields.io/circleci/project/github/openscad/openscad/master.svg?logo=circleci&logoColor=black&colorA=f9d72c&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
-URL: https://circleci.com/gh/openscad/workflows/openscad
+# CircleCI [![CircleCI (master)](https://img.shields.io/circleci/build/github/openscad/openscad?logo=circleci&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
+URL: https://app.circleci.com/pipelines/github/openscad/openscad
 
 Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time. Artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
 
