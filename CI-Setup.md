@@ -8,13 +8,13 @@ Core and starting point of everything is obviously the github repository. Check-
   - Ubuntu (*.deb)
   - OpenSuSE (*.rpm)
   - Fedora (*.rpm)
-* **Circle CI**
+* **[Circle CI](#Circle-CI)**
   - Development snapshot builds for `master` branch and pull requests
   - Windows 32bit/64bit (on push / pull request)
   - Linux AppImage 64bit (on push / pull request)
   - WASM (on push / pull request)
   - MacOS Intel/Apple silicon (on schedule, due to build time limitations)
-* **Github CI**
+* **[GitHub CI](#GitHub-CI)**
   - Test suite runs for `master` branch and pull requests
   - Windows / MSYS2
   - Linux / 18.04, 20.04
@@ -24,6 +24,8 @@ Core and starting point of everything is obviously the github repository. Check-
 
 # CircleCI [![CircleCI (master)](https://img.shields.io/circleci/build/github/openscad/openscad?logo=circleci&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
 URL: https://app.circleci.com/pipelines/github/openscad/openscad
+
+CircleCI runs snapshot builds but does not run tests.
 
 Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blob/master/.circleci/config.yml) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time.
 
@@ -59,6 +61,13 @@ Builds can also be manually triggered by pushing to a branch named `*-macos`.
 The build is using prerequisites installed via Homebrew and building all dependencies using [`macosx-build-dependencies.sh`](https://github.com/openscad/openscad/blob/scripts/macosx-build-dependencies.sh).
 
 This build script doesn't know about package inter-dependencies. If we update core packages, we may need to trigger a clean rebuild of dependencies by also updating the [`MACOS_CACHE_VERSION` CircleCI environment variable](https://app.circleci.com/settings/project/github/openscad/openscad/environment-variables). Usually this is done by increasing the sequence number in the variable.
+
+# GitHub CI
+https://github.com/openscad/openscad/actions
+
+GitHub CI is building development binaries and running tests.
+
+Configured via [`.github/workflows/`](https://github.com/openscad/openscad/tree/master/.github/workflows) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time.
 
 # FlatPak
 URL: https://github.com/flathub/org.openscad.OpenSCAD
