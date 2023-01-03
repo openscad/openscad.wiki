@@ -67,7 +67,7 @@ https://github.com/openscad/openscad/actions
 
 GitHub CI is building development binaries and running tests.
 
-Configured via [`.github/workflows/`](https://github.com/openscad/openscad/tree/master/.github/workflows) this builds every commit and pull request for Windows and Linux. MacOS is using scheduled build due to limited available CPU time.
+Configured via [`.github/workflows/`](https://github.com/openscad/openscad/tree/master/.github/workflows), and executes for every commit and pull request for Windows, Linux and macOS.
 
 # FlatPak
 URL: https://github.com/flathub/org.openscad.OpenSCAD
