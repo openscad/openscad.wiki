@@ -21,21 +21,6 @@ Core and starting point of everything is obviously the github repository. Check-
 * Travis (disabled currently due to travis-ci.org being closed)
 * AppVeyor (removed due to build issues with MSYS2)
 
-# Travis [![Travis (master)](https://img.shields.io/travis/openscad/openscad/master.svg?logo=travis&logoColor=black&colorA=f9d72c&style=plastic)](https://travis-ci.org/openscad/openscad/)
-URL: https://travis-ci.org/openscad/openscad
-
-Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/.travis.yml) in the github repo. Builds all commits and pull requests.
-## Ubuntu 16.04 LTS (xenial)
-* gcc 5.4.0
-* additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_16.04/)
-## Ubuntu 18.04 LTS (bionic)
-* gcc 7.4.0
-* additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_18.04/)
-## MacOS 10.13.3 (High Sierra)
-* toolchain is Xcode-9.4.1
-* build is using Homebrew
-* additional repo with lib3mf from [homebrew-tap](https://github.com/openscad/homebrew-tap)
-
 # CircleCI [![CircleCI (master)](https://img.shields.io/circleci/project/github/openscad/openscad/master.svg?logo=circleci&logoColor=black&colorA=f9d72c&style=plastic)](https://circleci.com/gh/openscad/openscad/tree/master)
 URL: https://circleci.com/gh/openscad/workflows/openscad
 
@@ -90,3 +75,20 @@ This builds on [snapcraft.io](https://build.snapcraft.io/user/openscad/openscad)
 
 # Coverity Scan [![Coverity Scan](https://img.shields.io/coverity/scan/2510.svg?colorA=f9d72c&logoColor=black&style=plastic)](https://scan.coverity.com/projects/2510)
 Static code analysis based on commits to the `coverity_scan` branch. This branch is just manually tracking `master` currently.
+
+
+# Travis
+URL: https://travis-ci.org/openscad/openscad
+
+Configured via [`.travis.yml`](https://github.com/openscad/openscad/blob/master/.travis.yml) in the github repo. Builds all commits and pull requests.
+## Ubuntu 16.04 LTS (xenial)
+* gcc 5.4.0
+* additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_16.04/)
+## Ubuntu 18.04 LTS (bionic)
+* gcc 7.4.0
+* additional repo with lib3mf from [OBS](http://download.opensuse.org/repositories/home:/t-paul:/lib3mf/xUbuntu_18.04/)
+## MacOS 10.13.3 (High Sierra)
+* toolchain is Xcode-9.4.1
+* build is using Homebrew
+* additional repo with lib3mf from [homebrew-tap](https://github.com/openscad/homebrew-tap)
+
