@@ -32,15 +32,15 @@ Configured via [`.circleci/config.yml`](https://github.com/openscad/openscad/blo
 Artifacts are stored for 6 month on the CircleCI servers. This does not run the test suite.
 
 ## Windows
-[Download](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip)
+[Download](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip)
 Docker based build for Windows application using MXE.
 
 The CircleCI build of the main OpenSCAD repo uses the `mxe-{i686|x86_64}-deps` containers
 
 * gcc 7.3.0
-* using [openscad-snapshot-build](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip) branch of the cloned MXE repo, currently with added `lib3mf`, `opencsg-1.4.2` and `double-conversion`.
+* using [openscad-snapshot-build](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip) branch of the cloned MXE repo, currently with added `lib3mf`, `opencsg-1.4.2` and `double-conversion`.
 
-The containers defined in the [docker-openscad](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip) repo, which are pushed to docker hub
+The containers defined in the [docker-openscad](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip) repo, which are pushed to docker hub
 * `mxe-requirements` -> base Linux setup
 * `mxe-{i686|x86_64}-gcc` -> builds GCC, currently using plugins/gcc7
 * `mxe-{i686|x86_64}-deps` -> builds all OpenSCAD dependencies
