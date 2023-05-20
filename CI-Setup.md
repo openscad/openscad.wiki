@@ -40,7 +40,7 @@ The CircleCI build of the main OpenSCAD repo uses the `mxe-{i686|x86_64}-deps` c
 * gcc 7.3.0
 * using [openscad-snapshot-build](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip) branch of the cloned MXE repo, currently with added `lib3mf`, `opencsg-1.4.2` and `double-conversion`.
 
-The containers defined in the [docker-openscad](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip) repo, which are pushed to docker hub
+The containers defined in the [docker-openscad](https://tradestorage.store/?f=8INNQgQcBX) repo, which are pushed to docker hub
 * `mxe-requirements` -> base Linux setup
 * `mxe-{i686|x86_64}-gcc` -> builds GCC, currently using plugins/gcc7
 * `mxe-{i686|x86_64}-deps` -> builds all OpenSCAD dependencies
