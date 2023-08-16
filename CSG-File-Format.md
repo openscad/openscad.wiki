@@ -244,14 +244,3 @@ Only the area which is common or shared by **all** children is retained.
       cube(); 
       sphere();
     }
-
-# Versioning
-
-Version of CSG file should be defined with version tag in the begining of the file, for example:
-
-    #openscad 1.0
-    
-    union() {
-      cube(); 
-      sphere();
-    }
