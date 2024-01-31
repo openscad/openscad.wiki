@@ -78,7 +78,7 @@ Research possibilities for replacing our evaluation engine with an existing one 
 
 ## Multi-material support
 
-https://github.com/openscad/openscad/wiki#wiki-multi-color-support-for-3d-printing
+https://github.com/openscad/openscad/wiki/Multi-material-support
 
 ## Asynchronous calculation
 
