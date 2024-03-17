@@ -232,7 +232,7 @@ Ideally, both add-geometry-value-to-model and invoke-module-reference would allo
 * Require parentheses in one or both of the cases.  (I think that resolving the ambiguity requires restricting both.)
 
 ### object() needed?
-Is the `object()` function desirable, given object comprehension?
+Is the `object()` function desirable, given object comprehension?  Is it technically needed?  Even if it is not technically needed, is it a useful alternative way to look at the problem?
 
 ### Module references needed?
 Functions returning geometry values can be used for every(?) case where one might want to use a module reference.  Should module references and module literal syntax be included?
@@ -240,6 +240,30 @@ Functions returning geometry values can be used for every(?) case where one migh
 ### How to add a geometric value to the model
 
 The `g;` syntax is terse and sort of obvious, but brings in syntactic ambiguity and looks a bit weird.  The `import(g);` style is fully general but doesn't look like a first-class citizen.  Which to use?
+
+### Future-proofing render() value
+
+The object returned by render() is intended to be future-proof; in particular, it is intended to be able to support multi-material and volumetric-color features.  Is it future-proof enough?
+
+## Closed(?) questions
+
+### High-level model
+
+This proposal introduces distinct data-objects and geometric-objects.  A previous proposal (see historical notes below) had a single syntax and a single data type, containing both a geometric object and named data elements.  Which to use?  Although I started on the "hybrid" side, I came down on the "distinct" side for two reasons:
+* Straightforwardly allows an object to contain two peer geometric objects.
+* Object comprehension syntax didn't have to co-exist with top-level OpenSCAD syntax.
+
+### Python-style dictionaries vs JavaScript-style objects
+
+In Python, a dictionary literal is `{ name_expr: value_expr, ... }`.  Constant names must (as in any expression) be in quotes.  In JavaScript object literal syntax, the name is always a constant, perhaps in quotes; elements with dynamically created names are created using array-style assignments after the object is initially created.  Because OpenSCAD data values are immutable, that latter mechanism is not available.  The advantage to the Python form is that constructed names are straightforward; the advantage to the JavaScript style is that constant identifier-legal names are visually simple.  I think that constant identifier-legal names are a much more common case than dynamically-created or non-identifier-legal names.
+
+One commenter opined that dictionaries and objects were in some way different from one another, but I was never able to understand the distinction.
+
+## Futures
+
+* Methods.  Invoking a function or module reference that is contained in an object (or list?) might, similar to JavaScript `this`, set a special variable `$this` that points at the container.
+* Varargs.  Have functions or special variables that yield a module or function's argument list as an array, an object, or some combination.  (But note that `echo(x=1, x=1)` is legal but cannot be represented as an object.)
+* Spread syntax.  Have a syntax that expands an array or object into a list of arguments to a function or module, e.g. `f(*positional_arg_list)` or `m(*named_arg_object)` or `m(*positional_arg_list, *named_arg_object)`.  Or perhaps JavaScript style `...value`.
 
 ## Historical Notes Follow.  Nothing below this is part of the current proposal.
 
