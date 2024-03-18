@@ -234,6 +234,8 @@ Ideally, both add-geometry-value-to-model and invoke-module-reference would allo
 ### object() needed?
 Is the `object()` function desirable, given object comprehension?  Is it technically needed?  Even if it is not technically needed, is it a useful alternative way to look at the problem?
 
+Should we wish to reconsider the "high level model" closed question below, `object()` plus list comprehensions might be a plausible replacement for object comprehensions.
+
 ### Module references needed?
 Functions returning geometry values can be used for every(?) case where one might want to use a module reference.  Should module references and module literal syntax be included?
 
