@@ -90,7 +90,7 @@ Such a value can be passed around like any other value, put into lists and objec
 
 In the experimental build, there are currently two mechanisms for adding a geometry value to the model.
 
-* `geometry_value;`
+#### `geometry_value;`
 
 Uttering a geometry value as a top-level statement adds the value to the model.  This is restricted, not an arbitrary expression.  The forms allowed are:
 * `g;`
@@ -100,14 +100,17 @@ Uttering a geometry value as a top-level statement adds the value to the model. 
 * `(expr);`
 with objects and lists nesting arbitrarily.  Notably, functions (whether returning geometry values, objects, or lists) are not allowed at the top level.  Allowing them introduces syntax conflicts.
 
-* `import(expr)`
+#### `import(expr)`
 
 where `expr` evaluates to a geometry value.
 
 ### Rendering
 
 A new `render(g)` function is introduced:
-* `g = {{ ... }}; r = render(g);`
+```
+g = {{ ... }};
+r = render(g);
+```
 
 For 3D objects, `render()` returns a `polyhedron()`-like list of vertexes and faces.  For 2D objects, it returns a `polygon()`-like list of vertexes and paths.  In either case, it returns additional metadata.
 * `echo(render({{ cube(10); }}));`
