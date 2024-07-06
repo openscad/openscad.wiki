@@ -54,8 +54,8 @@ While at it, improvements could include
 
 Difficulty: Relatively easy - especially if there is already Qt experience.
 
-# Persistant caching
-OpenSCAD caches intermediate results in memory (polygon meshes and CGAL objects). The cache keys are hashes on the evaluated CSG trees themselves. We'd like to implement a file-based cache which is persistant over time, as well as having the potential of being shared between users (by making it available online).
+# Persistent caching
+OpenSCAD caches intermediate results in memory (polygon meshes and CGAL objects). The cache keys are hashes on the evaluated CSG trees themselves. We'd like to implement a file-based cache which is persistent over time, as well as having the potential of being shared between users (by making it available online).
 
 Difficulty: Medium. Caches are relatively well handled internally, so a similar interface could be used.
 
