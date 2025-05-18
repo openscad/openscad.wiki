@@ -263,11 +263,12 @@ This proposal introduces distinct data-objects and geometric-objects.  A previou
 In Python, a dictionary literal is `{ name_expr: value_expr, ... }`.  Constant names must (as in any expression) be in quotes.  In JavaScript object literal syntax, the name is always a constant, perhaps in quotes; elements with dynamically created names are created using array-style assignments after the object is initially created.  Because OpenSCAD data values are immutable, that latter mechanism is not available.  The advantage to the Python form is that constructed names are straightforward; the advantage to the JavaScript style is that constant identifier-legal names are visually simple.  I think that constant identifier-legal names are a much more common case than dynamically-created or non-identifier-legal names.
 
 One commenter opined that dictionaries and objects were in some way different from one another, but I was never able to understand the distinction.
+* I've been thinking of JavaScript-style objects, where what ties an otherwise dictionary-like construct to OO is that members might be functions, and those functions can use `this` to refer to the containing object.  Perhaps the commenter was thinking of a more C++/Java(/Python?) style, where classes (and therefore the structure of objects) are declared in advance, before creating any instances.
 
 ## Futures
 
 * Methods.  Invoking a function or module reference that is contained in an object (or list?) might, similar to JavaScript `this`, set a special variable `$this` that points at the container.
-* Varargs.  Have functions or special variables that yield a module or function's argument list as an array, an object, or some combination.  (But note that `echo(x=1, x=1)` is legal but cannot be represented as an object.)
+* Varargs.  Have syntax, functions, or special variables that yield a module or function's argument list as an array, an object, or some combination.  (But note that `echo(x=1, x=1)` is legal but cannot be represented as an object.)
 * Spread syntax.  Have a syntax that expands an array or object into a list of arguments to a function or module, e.g. `f(*positional_arg_list)` or `m(*named_arg_object)` or `m(*positional_arg_list, *named_arg_object)`.  Or perhaps JavaScript style `...value`.
 
 ## Historical Notes Follow.  Nothing below this is part of the current proposal.
