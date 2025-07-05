@@ -16,11 +16,12 @@ The idea is to add a data type equivalent to what JavaScript calls objects, Pyth
 ### Background
 Current development-snapshot OpenSCAD has some support for an object data type, in support of the textmetrics, fontmetrics, and import(json) functions:
 * An object has any number of member elements, each of which is of any data type, and each of which has a unique name.
+* Objects are, like all other OpenSCAD data items, immutable.
 * A member element is identified by its name, either in a constant identifier form `obj.name` or in an array-style form `obj[expr]`.  The identifier form allows only identifier-legal characters; the array-style form allows any characters.  The lookup is case-sensitive.
 * An object can be traversed using `for`; `for (name=obj)` yields the names of the object's member elements.
 * `is_object(expr)` returns true if the expression evaluates to an object.
 * `echo()` and `str()` yield a printable representation of an object, but it does not correspond to legal syntax.
-The current snapshot does not include any way for an OpenSCAD program to create an object; objects are created only as return values from the textmetrics, fontmetrics, and import functions.
+* The current snapshot does not include any way for an OpenSCAD program to create an object; objects are created only as return values from the textmetrics, fontmetrics, and import functions.
 
 ### Literal syntax
 This proposal adds a syntax for creating an object value:
