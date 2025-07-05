@@ -11,7 +11,7 @@ Revar Desmera did the original implementation of `object()`.
 
 ## Objects (dictionaries?  structures?  associative arrays?)
 
-The idea is to add a data type equivalent to what JavaScript calls objects[*], Python calls dictionaries, and some other languages call structures or associative arrays.
+The idea is to add a data type equivalent to what JavaScript calls objects, Python calls dictionaries, and some other languages call structures or associative arrays.
 
 ### Background
 Current development-snapshot OpenSCAD has some support for an object data type, in support of the textmetrics, fontmetrics, and import(json) functions:
