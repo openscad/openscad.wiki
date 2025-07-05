@@ -7,6 +7,7 @@ This proposal includes three basic features:
 
 I believe that Doug Moen did the original implementation of core of the `render(g)` function.
 Andy Little, kwikius, did the original implementation of module literals and references.
+Revar Desmera did the original implementation of `object()`.
 
 ## Objects (dictionaries?  structures?  associative arrays?)
 
