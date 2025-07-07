@@ -1,4 +1,4 @@
-This proposal includes the `object()` function from [OEP8](https://github.com/openscad/openscad/wiki/OEP8%3A-Objects-%28dictionaries%3F%29%2C-Geometry-as-data%2C-and-Module-References).
+This proposal includes the `object()` and has_key() functions from [OEP8](https://github.com/openscad/openscad/wiki/OEP8%3A-Objects-%28dictionaries%3F%29%2C-Geometry-as-data%2C-and-Module-References).
 
 * Objects (dictionaries?  structures?  associative arrays?)
 
