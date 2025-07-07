@@ -73,6 +73,10 @@ thus
 * `object(o, [["a"]])`
 yields a copy of `o` without `a`.
 
+### has_key() function
+
+`has_key(obj, key)` returns true if `key` is present in `obj`.
+
 ## Geometry as data
 
 In current OpenSCAD, the only way to "return" a geometric shape is as the result of a module evaluation, and the only way to pass a geometric shape is as a child to a module evaluation.  There is no simple way, for instance, to have an array of shapes and pick one as desired, or to have a subroutine return more than one shape, or to pass a variable number of shapes to a subroutine.
@@ -251,6 +255,9 @@ The `g;` syntax is terse and sort of obvious, but brings in syntactic ambiguity 
 ### Future-proofing render() value
 
 The object returned by render() is intended to be future-proof; in particular, it is intended to be able to support multi-material and volumetric-color features.  Is it future-proof enough?
+
+### Name of has_key() function
+This name leaves me a bit cold.  Maybe contains(), especially if it is polymorphic in some sense?
 
 ## Closed(?) questions
 
