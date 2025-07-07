@@ -69,6 +69,11 @@ An array-style entry with no value deletes the name from the accumulating object
 thus
 * `object(o, [["a"]])`
 yields a copy of `o` without `a`.
+
+### has_key() function
+
+`has_key(obj, key)` returns true if `key` is present in `obj`.
+
 ## Open questions
 
 ### Terminology
@@ -81,6 +86,9 @@ What do we call the "data objects" described above, in an application where "obj
 
 ### object() needed?
 Is the `object()` function desirable, given object comprehension?  Is it technically needed?  Even if it is not technically needed, is it a useful alternative way to look at the problem?
+
+### Name of has_key() function
+This name leaves me a bit cold.  Maybe contains(), especially if it is polymorphic in some sense?
 
 ## Closed(?) questions
 
