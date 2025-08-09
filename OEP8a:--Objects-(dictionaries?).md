@@ -2,8 +2,6 @@ This proposal includes the "objects" feature from [OEP8](https://github.com/open
 
 Note:  the object() and has_key() functions have already been added to the development snapshot, but are still shown here.
 
-* Objects (dictionaries?  structures?  associative arrays?)
-
 ## Credits
 
 Revar Desmera did the original implementation of object().
