@@ -1,5 +1,7 @@
 This proposal includes the "objects" feature from [OEP8](https://github.com/openscad/openscad/wiki/OEP8%3A-Objects-%28dictionaries%3F%29%2C-Geometry-as-data%2C-and-Module-References).
 
+Note:  the object() and has_key() functions have already been added to the development snapshot, but are still shown here.
+
 * Objects (dictionaries?  structures?  associative arrays?)
 
 ## Credits
@@ -39,7 +41,7 @@ Object comprehension resembles list comprehension:
   * Where `name` can be any of the three forms above.
 * `each obj_expr`
   * Adds each of the members from the object value.
-  * Roughly equivalent to `for (k=obj_expr) (k): obj_expr(k)`, except that `obj_expr` is evaluated only once.
+  * Roughly equivalent to `for (k=obj_expr) (k): obj_expr[k]`, except that `obj_expr` is evaluated only once.
 * `let(name=expr, ...) ...`
   * As for list comprehension, assigns the specified values and then evaluates the entry that follows.
 
