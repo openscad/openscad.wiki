@@ -18,6 +18,8 @@
 
 * [Merged Maintenance](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Maintenance%22)
 
+* [Draft PRs](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Aopen+draft%3Atrue)
+
 * [Stalled](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Aopen+label%3Astalled)
 
 * [Need tagging](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+sort%3Aupdated-desc+-label%3A%22PR%3A+Enhancement%22+-label%3A%22PR%3A+Bugfix%22+-label%3A%22PR%3A+Maintenance%22)
