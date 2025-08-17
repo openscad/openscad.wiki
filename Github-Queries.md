@@ -1,10 +1,10 @@
 ## Changelog
 
-* [Merged Enhancements](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Enhancement%22)
+* [Merged Enhancements](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+label%3A%22PR%3A+Enhancement%22) - [Since last release](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Enhancement%22)
 
-* [Merged Bugfixes](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Bugfix%22)
+* [Merged Bugfixes](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+label%3A%22PR%3A+Bugfix%22) - [Since last release](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Bugfix%22)
 
-* [Merged Maintenance](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Maintenance%22)
+* [Merged Maintenance](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+label%3A%22PR%3A+Maintenance%22) - [Since last release](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+label%3A%22PR%3A+Maintenance%22)
 
 * [Need tagging](https://github.com/openscad/openscad/pulls?q=is%3Apr+is%3Amerged+merged%3A%3E2021-01-31+sort%3Aupdated-desc+-label%3A%22PR%3A+Enhancement%22+-label%3A%22PR%3A+Bugfix%22+-label%3A%22PR%3A+Maintenance%22)
 
