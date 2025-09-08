@@ -9,10 +9,10 @@ _Last update: 2025-03-16_
 | Snapcraft | Snap (Nighly @ core24)       | Clang 18.1.3               | 3.31.6 | Qt5       | v2     | 3.12.3 / core   |
 | Flathub   | Flatpak (Beta @ 6.8)         | GNU 14.2.0                 | 3.31.5 | Qt6 ✅    | v2     | 3.12.9 / venv   |
 | ci.o.org  | Docker (dev @ bookworm-slim) | GNU 12.2.0                 | 3.25.1 | Qt5       | v1     | no              |
-| OBS       | Debian 11/x86_64             | GNU 10.2.1 🔴              |        | Qt5.15.2  | v1     | 3.9.2 / native  |
-| OBS       | Raspbian 11/aarch64          | GNU 10.2.1 🔴              |        | Qt5.15.2  | v1     | 3.9.2 / native  |
-| OBS       | Debian 12/x86_64             | GNU 12.2.0                 |        | Qt5.15.8  | v1     | 3.11.2 / native |
+| OBS       | Debian 11/x86_64             | GNU 10.2.1 🔴              | 3.22.1 | Qt5.15.2  | v1     | 3.9.2 / native  |
+| OBS       | Raspbian 11/aarch64          | GNU 10.2.1 🔴              | 3.22.1 | Qt5.15.2  | v1     | 3.9.2 / native  |
+| OBS       | Debian 12/x86_64             | GNU 12.2.0                 | 3.25.1 | Qt5.15.8  | v1     | 3.11.2 / native |
 | OBS       | Raspbian 12/aarch64          | GNU 12.2.0                 |        | Qt5.15.8  | v1     | 3.11.2 / native |
-| OBS       | Ubuntu 22.04/x86_64/aarch64  | GNU 11.2.0                 |        | Qt5.15.3  | v1     | 3.10.4 / native |
-| OBS       | Ubuntu 23.04/x86_64/aarch64  | GNU 12.2.0                 |        | Qt5.15.8  | v1     | 3.11.2 / native |
-| OBS       | Ubuntu 24.04/x86_64/aarch64  | GNU 13.2.0                 |        | Qt5.15.13 | v1     | 3.12.3 / native |
+| OBS       | Ubuntu 22.04/x86_64/aarch64  | GNU 11.2.0                 | 3.22.1 | Qt5.15.3  | v1     | 3.10.4 / native |
+| OBS       | Ubuntu 23.10/x86_64/aarch64  | GNU 13.2.0                 | 3.27.4 | Qt5.15.10 | v1     | 3.11.4 / native |
+| OBS       | Ubuntu 24.04/x86_64/aarch64  | GNU 13.2.0                 | 3.28.3 | Qt5.15.13 | v1     | 3.12.3 / native |
