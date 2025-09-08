@@ -16,3 +16,5 @@ _Last update: 2025-03-16_
 | OBS       | Ubuntu 22.04/x86_64/aarch64  | GNU 11.2.0                 | 3.22.1 | Qt5.15.3  | v1     | 3.10.4 / native |
 | OBS       | Ubuntu 23.10/x86_64/aarch64  | GNU 13.2.0                 | 3.27.4 | Qt5.15.10 | v1     | 3.11.4 / native |
 | OBS       | Ubuntu 24.04/x86_64/aarch64  | GNU 13.2.0                 | 3.28.3 | Qt5.15.13 | v1     | 3.12.3 / native |
+| OBS       | Ubuntu 24.10/x86_64/aarch64  | GNU 14.2.0                 | 3.30.3 | Qt5.15.15 | v1     | 3.12.6 / native |
+| OBS       | Ubuntu 25.04/x86_64/aarch64  | GNU 14.2.0                 | 3.31.6 | Qt5.15.15 | v1     | 3.13.3 / native |
