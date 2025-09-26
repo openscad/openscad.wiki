@@ -1,15 +1,26 @@
 Welcome to the OpenSCAD wiki!
 This is work in progress. Feel free to contribute!
 
-# Contents
+## General
 
 * [[Frequently Asked Questions]]
-* [[Google Summer of Code]]
-* [[Ideas for Development Tasks]]
 * [[OpenSCAD Enhancement Proposals]]
 * [OpenSCAD2 proposal](https://github.com/doug-moen/openscad2)
+
+## Development
+
+* [[Build Matrix]] - What builds run automatically and some critical versions, like gcc, cmake, ...
+* [[HowTo: Download Github PR Artifacts]]
 * [[Developer Docs]]
 * [[Target Platforms]]
+
+## GSoC
+
+* [[Google Summer of Code]]
+* [[Ideas for Development Tasks]]
+
+## Other
+
 * [[Various Docs]]
 * [[Forum Docs]]
 * [[Web Site Docs]]
