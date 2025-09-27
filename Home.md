@@ -9,6 +9,7 @@ This is work in progress. Feel free to contribute!
 
 ## Development
 
+* [[Developer Notes]]
 * [[Build Matrix]] - What builds run automatically and some critical versions, like gcc, cmake, ...
 * [[HowTo: Download Github PR Artifacts]]
 * [[Developer Docs]]
