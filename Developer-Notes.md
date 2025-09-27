@@ -2,12 +2,14 @@
 ## CMake
 
 ### Version
-OpenSCAD requirement is `cmake` version 3.5 which allow minimum distro version of
+OpenSCAD requirement is `cmake` version 3.22.1 which allow minimum distro version of
 
-* Ubuntu Xenial (16.04LTS): 3.5.1
-* Debian 9 (stretch): 3.7.2
+* Ubuntu Jammy Jellyfish (22.04 LTS)
+* Debian 11 (Bullseye)
 
-https://cmake.org/cmake/help/v3.5/manual/cmake-commands.7.html
+https://cmake.org/cmake/help/v3.22/manual/cmake-commands.7.html
+
+For more details, see [[Build-Matrix]]
 
 ### Debugging
 
