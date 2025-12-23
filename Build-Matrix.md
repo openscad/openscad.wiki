@@ -2,7 +2,7 @@ _Last update: 2025-09-08_
 
 | Where     | Platform                     | Compiler                   | CMake  | Qt        | lib3mf | Python          |
 |-----------|------------------------------|----------------------------|--------|-----------|--------|-----------------|
-| [CircleCI](https://app.circleci.com/pipelines/github/openscad/openscad?branch=master)  | MacOS x86_64/arm64                       | AppleClang 15.0.0.15000309 (Xcode 15.3.0)| 3.31.6 | Qt6 ✅    | v2     | no              |
+| [CircleCI](https://app.circleci.com/pipelines/github/openscad/openscad?branch=master)  | MacOS x86_64/arm64                       | AppleClang 17.0.0.17000404 (Xcode 26.1.1)| 4.2.1 | Qt6 ✅    | v2     | no              |
 | [CircleCI](https://app.circleci.com/pipelines/github/openscad/openscad?branch=master)  | Windows x86_64 (MXE)                | GNU 13.2.0                 | 3.27.5 | Qt5       | v1     | no              |
 | [CircleCI](https://app.circleci.com/pipelines/github/openscad/openscad?branch=master)  | Linux (AppImage @ 22.04)     | GNU 11.4.0                 | 3.22.1 🔴 | Qt5       | v1     | 3.10.12 / venv  |
 | [CircleCI](https://app.circleci.com/pipelines/github/openscad/openscad?branch=master)  | WASM                         | Emscripten/Clang 17.0.0    | 3.22.1 | N/A       | N/A    | N/A             |
