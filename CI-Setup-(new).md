@@ -1,0 +1,1 @@
+## CI Setup (plan for new setup including automatic releases)
