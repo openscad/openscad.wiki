@@ -1,12 +1,24 @@
 ## CI Setup (plan for new setup including automatic releases)
 
-### Build trigger
+### CI trigger
 
-* Push to branch / Merge PR
-  * Build snapshot
-  * Trigger tests
+* Open Pull Request
+  * Run tests on all major platforms (GitHub Actions)
+  * Check clang-format and clang-tidy
+  * Build snapshot builds (CircleCI)
+* Merge to master
+  * Run tests
+     * Standard tests on all major platforms (GitHub Actions)
+     * Examples tests on Linux (both experimental and non-experimental) (GitHub Actions)
+  * Non-experimental build (GitHub Actions)
+  * Build variants (GitHub Actions)
+    * Tests on/off
+    * Headless on/off
+    * Manifold on/off
+  * Build and distribute snapshots (CircleCI)
+  * Check clang-format and clang-tidy
 * Tag release
-  * Build release
+  * Build and distribute release build (CircleCI)
 
 ### Platforms
 
