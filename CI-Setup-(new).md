@@ -18,7 +18,7 @@
   * Build and distribute snapshots (CircleCI)
   * Check clang-format and clang-tidy
 * Tag release
-  * Build and distribute release build (CircleCI)
+  * Build and distribute source tarball and release builds (CircleCI)
 
 ### Platforms
 
