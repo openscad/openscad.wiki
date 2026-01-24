@@ -14,6 +14,7 @@ This is work in progress. Feel free to contribute!
 * [[HowTo: Download Github PR Artifacts]]
 * [[Developer Docs]]
 * [[Target Platforms]]
+* [[CI Setup]] / [[CI Setup (new)]]
 
 ## GSoC
 
