@@ -133,3 +133,9 @@ TO BE WRITTEN
 
 ## 3D-in-3D geometries
 Already implemented, no particular change needed.
+
+
+# COMMENTS
+[ Non-authors please add your comments below. ]
+
+What you've called 2D*-in-3D, non-closed combinations of 2D faces floating in 3-space, may be useful for games, scenes, or animation, where you don't need to be able to see the back of the wall.  -- Jordan Brown
