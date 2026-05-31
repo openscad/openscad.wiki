@@ -24,13 +24,14 @@
 
 * Windows 64bit (MXE)
   * CircleCI for snapshots
+  * Installer created via `cpack`
 * Windows 64bit (MSYS2, test only)
   * Github Actions, no distribution
 * MacOS
   * CircleCI for snapshots
   * Github Actions for tests, no distribution
 * Linux AppImage
-  * Build based on a [Docker Image](https://github.com/openscad/docker-openscad/tree/main/appimage) with dependencies installed
+  * Build based on a [Docker Image](https://github.com/openscad/openscad/blob/master/scripts/docker/appimage-base/Dockerfile) with dependencies installed, Integrated into CircleCI build itself
   * CircleCI for snapshots
 * Linux (test-only)
   * Github Actions, no distribution
@@ -49,6 +50,6 @@
   * Release build via official [Flathub repo](https://github.com/flathub/org.openscad.OpenSCAD)
 * Debian Packages
   * Build via OBS ([OpenSUSE Build Service](https://build.opensuse.org/package/show/home:t-paul/OpenSCAD))
-    * Debian 11, 12, 13, Testing Unstable
-    * Raspian 11, 12
-    * Ubuntu 22.04, 23.10, 24.04, 24.10, 25.04
+    * Debian 12, 13, Testing, Unstable
+    * Raspian 12, 13
+    * Ubuntu 24.04, 24.10, 25.04, 25.10, 26.04
