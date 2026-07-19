@@ -14,3 +14,4 @@ This is supposed to be better than a simple feature request in the issue tracker
 * [[OEP6: Better Error Reporting]]
 * [[OEP7: Mixed Dimension Geometry Support]]
 * [[OEP8: Objects (dictionaries?), Geometry as data, and Module References]]
+* [[OEP9: Generating Multiple “Parts” in One Run]] (work in progress)
