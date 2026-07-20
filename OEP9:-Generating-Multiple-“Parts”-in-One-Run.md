@@ -38,7 +38,72 @@ part("ball") sphere(10);
 ```
 would generate the obvious CSG tree, which would then be processed to yield two independent models with names "box" and "ball".  Exactly how those two models would be exported would be determined by the exporter.  The 3MF exporter would generate two named 3MF objects (parts?).  The STL exporter would generate two files, probably offering a UI where the user would supply a prefix and the name would be a suffix. (But:  needs to be sanitized.)
 
-## More detailed semantics
+## Basic semantics
+
 Previewing is unaffected (though one could imagine a feature where one could select only some of the parts to be displayed).
 
-Rendering would yield N meshes, one for each unique part name.  (Thus `part("A") cube(); part("B") sphere(); part("A") cylinder();` would yield two parts A and B.)  (Whether it does this by scanning the CSG tree N times, each time rendering a particular part, or by scanning it once and generating N meshes in parallel, is left as an implementation detail.
+Rendering would yield N meshes, one for each unique part name.  (Thus `part("A") cube(); part("B") sphere(); part("A") cylinder();` would yield two parts A and B.)  (Whether it does this by scanning the CSG tree N times, each time rendering a particular part, or by scanning it once and generating N meshes in parallel, is left as an implementation detail.)
+
+## Unnamed parts
+
+part() with no name would generate a unique name, for cases where it is not necessary to specify a specific name.  Exactly how unique the generated name should be is TBD.  Perhaps it should be random, with a new name for each invocation, or perhaps it should be based on the location of the part() call, so that all instances of a particular part() call contribute to the same part, or perhaps it should be tied to the call stack, so that all instances of the same call stack contribute to the same part.
+
+## Devilish details
+
+What does it mean to have nested parts?
+```
+part("A") {
+    cube();
+    part("B") sphere();
+}
+```
+The sphere is a separate part, just as if it had been outside part("A").  This allows drawing part boundaries independently of the natural representation of the model's shape.  Note that a second part("A") nested inside B would contribute to A, not B.
+
+What about subassemblies that are outside any part()?
+```
+cube();
+part("A") sphere();
+part("B") cylinder();
+```
+They go into a third unnamed part, so the trivial case with no part() invocations generates a single unnamed part.
+
+What if part() is used in a difference or intersection?
+```
+difference() {
+    cube();
+    part("A") sphere();
+}
+
+intersection() {
+    cube();
+    part("B") sphere();
+}
+```
+(Note that the part() could be buried arbitrarily deeply.)  What is the effect on the sphere?  What is the effect on the cube?  No idea.
+
+What if part() is used in a child of a user module?
+```
+module distribute(space) {
+    for (i = [0:$children-1]) translate([i*space,0,0]) children(i);
+}
+distribute(10) {
+    cube();
+    part("B") sphere();
+}
+```
+I don't think this requires special definition, because the generated CSG tree is straightforward; all of the magic is in how the CSG tree is processed.
+
+What about transformations above the part node?
+```
+translate([0,0,10]) part("A") cube();
+for (i=[0:9]) translate([i*10,0,0]) part("B") sphere();
+```
+All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
+
+# Metadata
+
+part() nodes could be augmented with as-yet-undefined named arguments that are carried through to the CSG node and the resulting mesh and thence processed as appropriate by the exporters.  There would probably be a top-level namespace that specified the argument name, and the actual arguments would often or always be objects with components that specify the detailed data.  For instance, a top-level argument might specify 3MF-specific controls, with the individual controls supplied as object members.
+
+On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.
+
+It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.
