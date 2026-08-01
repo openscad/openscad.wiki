@@ -5,6 +5,22 @@ Multi-color / multi-material 3d printers have become common.  OpenSCAD has no di
 * part: a component of the model that is separable from other parts even in the rendered output file(s).
 * face coloring: a scheme where each face of a shape may have a different color.  OpenSCAD does not directly support face coloring - you cannot explicitly give different colors to different faces of a primitive shape - but union, difference, and intersection can all yield shapes where faces have different colors. Note that face coloring says nothing about the color of the **interior** of the shape.
 * volumetric coloring - a scheme where the color of the interior of a shape is well-defined.  By default, the color of the faces would probably be implied by the color of the interior.
+* Modifier volume.  A component of the resulting model that does not directly contribute to the final result, but instead is used by the slicer (either through slice-time configuration or through metadata) to change the settings for the portions of the model it overlaps.
+
+# Requirements
+* Generate a multi-part output.
+* Include (optional) metadata describing each part.
+  * Metadata that translates into exported-file metadata (e.g. part names, color hints, slicer settings, creator information).
+  * Metadata that translates into arbitrary exported-file metadata (that is, for an export format that allows for user-defined metadata).
+  * Note:  not all export formats will support all pieces of metadata; the export process may discard some metadata.
+* Allow overlapping parts, to support slicer interleaving of materials and use as modifier volumes.
+* Initial export support
+  * Export to multiple STLs with names derived from part names.
+  * Export to multi-part 3MF.
+
+# Non-Requirements
+* Mapping color() to part metadata.
+* Compatibility with lazy union workflows.
 
 # Comparing Basic Approaches
 ## Lazy Union
@@ -16,17 +32,17 @@ Because it is totally hidden there is no opportunity to specify metadata (materi
 
 Because it is totally hidden, it yields results incompatible with previous results - trivial cases yield a multi-part model where there would previously have been a single monolithic model.
 
-Resulting STLs can be, on their face, invalid.  There can be faces left inside volumes.
+Resulting STLs can be, on their face, invalid.  There can be faces left inside volumes.  I don't think a single STL file can unambiguously represent a multi-part model with overlapping parts.
 
 ## Face coloring
 Slicers do it, why can’t we? Interior results are unspecified and probably unspecifiable.
-NEEDSWORK
 
 ## Monochromatic volumetric coloring
 Each point in the model has an unambiguous color/material. Union overlaps are either disallowed or yield one color or the other.  (Rules for other operations need to be defined but are generally straightforward.)
 
 ## Parts - each in its own universe, not interacting with others.
 Generate N mostly-independent models, which might or might not overlap.
+* Perhaps there would be an "exclusive" option that would cause unions of parts to exclude overlaps, with one part "winning".
 
 # Interim Thoughts
 I have long thought that monochromatic volumetric coloring, each point having exactly one color (or material, or slicing settings) was the holy grail of multi-color/multi-material processing.  However, slicers know how to interleave filament in overlapping volumes, creating much stronger connections than monochromatic "butt joints" would create. In addition, it can be desirable to define "modifier" volumes, e.g. to change slicer settings in a designated volume. Between those two things it now seems clear that  overlaps have an important role in the picture. That puts responsibility on the designer to have overlaps that are big enough to form good joints, but not so big as to cause other problems.
@@ -36,7 +52,7 @@ I have long thought that monochromatic volumetric coloring, each point having ex
 part("box") cube(10);
 part("ball") sphere(10);
 ```
-would generate the obvious CSG tree, which would then be processed to yield two independent models with names "box" and "ball".  Exactly how those two models would be exported would be determined by the exporter.  The 3MF exporter would generate two named 3MF objects (parts?).  The STL exporter would generate two files, probably offering a UI where the user would supply a prefix and the name would be a suffix. (But:  needs to be sanitized.)
+would generate the obvious CSG tree, which would then be processed to yield two independent models with names "box" and "ball".  Exactly how those two models would be exported would be determined by the exporter.  The 3MF exporter would generate two named 3MF objects (parts?).  The STL exporter would generate two files, probably offering a UI where the user would supply a prefix and the name would be a suffix. (Note:  needs to be sanitized.)
 
 ## Basic semantics
 
@@ -48,26 +64,28 @@ Rendering would yield N meshes, one for each unique part name.  (Thus `part("A")
 
 part() with no name would generate a unique name, for cases where it is not necessary to specify a specific name.  Exactly how unique the generated name should be is TBD.  Perhaps it should be random, with a new name for each invocation, or perhaps it should be based on the location of the part() call, so that all instances of a particular part() call contribute to the same part, or perhaps it should be tied to the call stack, so that all instances of the same call stack contribute to the same part.
 
+Or perhaps part() with no name would contribute to the top-level unnamed part.
+
 ## Devilish details
 
-What does it mean to have nested parts?
+Q.  What does it mean to have nested parts?
 ```
 part("A") {
     cube();
     part("B") sphere();
 }
 ```
-The sphere is a separate part, just as if it had been outside part("A").  This allows drawing part boundaries independently of the natural representation of the model's shape.  Note that a second part("A") nested inside B would contribute to A, not B.
+A.  The sphere is a separate part, just as if it had been outside part("A").  This allows drawing part boundaries independently of the natural representation of the model's shape.  Note that a second part("A") nested inside B would contribute to A, not B.
 
-What about subassemblies that are outside any part()?
+Q.  What about subassemblies that are outside any part()?
 ```
 cube();
 part("A") sphere();
 part("B") cylinder();
 ```
-They go into a third unnamed part, so the trivial case with no part() invocations generates a single unnamed part.
+A.  They go into a third unnamed part, so the trivial case with no part() invocations generates a single unnamed part.
 
-What if part() is used in a difference or intersection?
+Q.  What if part() is used in a difference or intersection?
 ```
 difference() {
     cube();
@@ -79,9 +97,9 @@ intersection() {
     part("B") sphere();
 }
 ```
-(Note that the part() could be buried arbitrarily deeply.)  What is the effect on the sphere?  What is the effect on the cube?  No idea.
+?.  (Note that the part() could be buried arbitrarily deeply.)  What is the effect on the sphere?  What is the effect on the cube?  No idea.
 
-What if part() is used in a child of a user module?
+Q.  What if part() is used in a child of a user module?
 ```
 module distribute(space) {
     for (i = [0:$children-1]) translate([i*space,0,0]) children(i);
@@ -91,19 +109,19 @@ distribute(10) {
     part("B") sphere();
 }
 ```
-I don't think this requires special definition, because the generated CSG tree is straightforward; all of the magic is in how the CSG tree is processed.
+A.  I don't think this requires special definition, because the generated CSG tree is straightforward; all of the magic is in how the CSG tree is processed.
 
-What about transformations above the part node?
+Q.  What about transformations above the part node?
 ```
 translate([0,0,10]) part("A") cube();
 for (i=[0:9]) translate([i*10,0,0]) part("B") sphere();
 ```
-All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
+A.  All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
 
 # Metadata
 
 part() nodes could be augmented with as-yet-undefined named arguments that are carried through to the CSG node and the resulting mesh and thence processed as appropriate by the exporters.  There would probably be a top-level namespace that specified the argument name, and the actual arguments would often or always be objects with components that specify the detailed data.  For instance, a top-level argument might specify 3MF-specific controls, with the individual controls supplied as object members.
 
-On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.
+On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.  Perhaps there should be checking, with a "release" option that allows a particular item to be acceptable even if unknown.
 
 It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.
