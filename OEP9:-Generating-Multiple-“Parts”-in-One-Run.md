@@ -5,7 +5,7 @@ Multi-color / multi-material 3d printers have become common.  OpenSCAD has no di
 * part: a component of the model that is separable from other parts even in the rendered output file(s).
 * face coloring: a scheme where each face of a shape may have a different color.  OpenSCAD does not directly support face coloring - you cannot explicitly give different colors to different faces of a primitive shape - but union, difference, and intersection can all yield shapes where faces have different colors. Note that face coloring says nothing about the color of the **interior** of the shape.
 * volumetric coloring - a scheme where the color of the interior of a shape is well-defined.  By default, the color of the faces would probably be implied by the color of the interior.
-* Modifier volume.  A component of the resulting model that does not directly contribute to the final result, but instead is used by the slicer (either through slice-time configuration or through metadata) to change the settings for the portions of the model it overlaps.
+* modifier volume.  A component of the resulting model that does not directly contribute to the final result, but instead is used by the slicer (either through slice-time configuration or through metadata) to change the settings for the portions of the model it overlaps.
 
 # Requirements
 * Generate a multi-part output.
@@ -60,11 +60,26 @@ Previewing is unaffected (though one could imagine a feature where one could sel
 
 Rendering would yield N meshes, one for each unique part name.  (Thus `part("A") cube(); part("B") sphere(); part("A") cylinder();` would yield two parts A and B.)  (Whether it does this by scanning the CSG tree N times, each time rendering a particular part, or by scanning it once and generating N meshes in parallel, is left as an implementation detail.)
 
+Perhaps there should be an argument that makes the parts "exclusive", so that
+```
+union() {
+    part("A") cube();
+    part("B") sphere();
+}
+```
+yields a cube, and part B yields a sphere less a cube.  (Or vice versa.)  Perhaps exactly one part in a union is allowed to have this option, and it "wins".
+
 ## Unnamed parts
 
-part() with no name would generate a unique name, for cases where it is not necessary to specify a specific name.  Exactly how unique the generated name should be is TBD.  Perhaps it should be random, with a new name for each invocation, or perhaps it should be based on the location of the part() call, so that all instances of a particular part() call contribute to the same part, or perhaps it should be tied to the call stack, so that all instances of the same call stack contribute to the same part.
+The top level yields an unnamed part.  part() with no name would contribute to that unnamed part.
 
-Or perhaps part() with no name would contribute to the top-level unnamed part.
+# Metadata
+
+part() nodes could be augmented with as-yet-undefined named arguments that are carried through to the CSG node and the resulting mesh and thence processed as appropriate by the exporters.  There would probably be a top-level namespace that specified the argument name, and the actual arguments would often or always be objects with components that specify the detailed data.  For instance, a top-level argument might specify 3MF-specific controls, with the individual controls supplied as object members.
+
+On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.  Perhaps there should be checking, with a "release" option that allows a particular item to be acceptable even if unknown.
+
+It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.  Best might be if the metadata is required to be identical or present on only one part() call.
 
 ## Devilish details
 
@@ -75,30 +90,38 @@ part("A") {
     part("B") sphere();
 }
 ```
-A.  The sphere is a separate part, just as if it had been outside part("A").  This allows drawing part boundaries independently of the natural representation of the model's shape.  Note that a second part("A") nested inside B would contribute to A, not B.
+A.  The sphere is a separate part, just as if it had been outside part("A").  This allows drawing part boundaries independently of the natural representation of the model's shape.  Note that a second part("A") nested inside B would contribute to A, not B.  In particular, it would allow BOSL2-style attachment designs, where the children are defined relative to the parent but contribute to different parts.
 
-Q.  What about subassemblies that are outside any part()?
-```
-cube();
-part("A") sphere();
-part("B") cylinder();
-```
-A.  They go into a third unnamed part, so the trivial case with no part() invocations generates a single unnamed part.
+Q.  What if part() is used in a difference() or intersection()?
+A.  Let's consider individual cases...
 
-Q.  What if part() is used in a difference or intersection?
+Q.  What if part() is used as the positive input in a difference?
+```
+difference() {
+    part("A") sphere();
+    cube();
+}
+```
+A.  Do the subtraction.  The resulting part A is the sphere minus the cube.
+
+Q.  What if it's in the negative part?
 ```
 difference() {
     cube();
     part("A") sphere();
 }
+```
+A.  Ignore the part() node; do the subtraction.
 
+Q. Or intersection?
+```
 intersection() {
     cube();
     part("B") sphere();
 }
 ```
-?.  (Note that the part() could be buried arbitrarily deeply.)  What is the effect on the sphere?  What is the effect on the cube?  No idea.
-
+A.  Do the intersection.  Part B is the intersection of the cube and the sphere.
+  
 Q.  What if part() is used in a child of a user module?
 ```
 module distribute(space) {
@@ -118,10 +141,3 @@ for (i=[0:9]) translate([i*10,0,0]) part("B") sphere();
 ```
 A.  All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
 
-# Metadata
-
-part() nodes could be augmented with as-yet-undefined named arguments that are carried through to the CSG node and the resulting mesh and thence processed as appropriate by the exporters.  There would probably be a top-level namespace that specified the argument name, and the actual arguments would often or always be objects with components that specify the detailed data.  For instance, a top-level argument might specify 3MF-specific controls, with the individual controls supplied as object members.
-
-On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.  Perhaps there should be checking, with a "release" option that allows a particular item to be acceptable even if unknown.
-
-It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.
