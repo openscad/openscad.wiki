@@ -34,6 +34,9 @@ Because it is totally hidden, it yields results incompatible with previous resul
 
 Resulting STLs can be, on their face, invalid.  There can be faces left inside volumes.  I don't think a single STL file can unambiguously represent a multi-part model with overlapping parts.
 
+## DIY with multiple runs
+NEEDSWORK
+
 ## Face coloring
 Slicers do it, why can’t we? Interior results are unspecified and probably unspecifiable.
 
