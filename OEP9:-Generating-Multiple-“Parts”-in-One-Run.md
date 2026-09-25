@@ -74,7 +74,10 @@ yields a cube, and part B yields a sphere less a cube.  (Or vice versa.)  Perhap
 
 ## Unnamed parts
 
-The top level yields an unnamed part.  part() with no name would contribute to that unnamed part.
+The top level yields a part with its name being the empty string.  Note that part("") can be used to explicitly add to the top-level part.
+
+## Unique parts
+part() with no name would generate a unique name for the part.  (Note:  each time this part() is evaluated would yield a different name, so putting it into a loop yields multiple parts.)
 
 # Metadata
 
@@ -123,7 +126,7 @@ intersection() {
     part("B") sphere();
 }
 ```
-A.  Do the intersection.  Part B is the intersection of the cube and the sphere.
+A.  Do the intersection.  Part B is the intersection of the cube and the sphere.  (NEEDSWORK:  but what if there are multiple named parts in the intersection?)
   
 Q.  What if part() is used in a child of a user module?
 ```
