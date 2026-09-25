@@ -108,7 +108,7 @@ difference() {
     cube();
 }
 ```
-A.  Do the subtraction.  The resulting part A is the sphere minus the cube.
+A.  Do the subtraction.  The resulting part A is the sphere minus the cube.  (But see the comment on intersection below.)
 
 Q.  What if it's in the negative part?
 ```
@@ -126,7 +126,7 @@ intersection() {
     part("B") sphere();
 }
 ```
-A.  Do the intersection.  Part B is the intersection of the cube and the sphere.  (NEEDSWORK:  but what if there are multiple named parts in the intersection?)
+A.  Do the intersection.  Part B is the intersection of the cube and the sphere.  (NEEDSWORK:  but what if there are multiple named parts in the intersection?  Maybe it would be better to say that the top-level part gets the intersection, and part B gets a sphere.  Or maybe ignore part specifications in children of intersections.  Similar questions about part() in the positive side of a difference.  For both, consider also what it might mean if the part() is nested inside the direct child.)
   
 Q.  What if part() is used in a child of a user module?
 ```
@@ -147,3 +147,5 @@ for (i=[0:9]) translate([i*10,0,0]) part("B") sphere();
 ```
 A.  All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
 
+Q.  What about non-transformation operations other than union/difference/intersection, e.g. hull, minkowski, projection?
+A.  NEEDSWORK.  Maybe the rule is that the only thing that affects a part is transformation, that anything else doesn't affect it.  But:  that would mean you couldn't do cutaways of assemblies with embedded parts.  Maybe part() is ignored inside anything other than an (explicit or implicit) union.
