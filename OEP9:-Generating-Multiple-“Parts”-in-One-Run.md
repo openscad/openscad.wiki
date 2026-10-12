@@ -28,6 +28,8 @@ Lazy union strategies are totally “hidden”; there is no explicit markup in t
 
 My understanding is that LU was originally intended purely as an optimization, to avoid a very expensive final top-level union. By that metric, it caused more problems (cite needed) than it solved.  However, when used carefully it can yield rendered models with separable parts.
 
+It yields results incompatible with stock OpenSCAD - in particular, a "for" loop inside an intersection will intersect the results individually, rather than the union of the results.  Similar, a "for" as the first child of a difference will misbehave.
+
 Because it is totally hidden there is no opportunity to specify metadata (material, color, processing options) for the parts.
 
 Because it is totally hidden, it yields results incompatible with previous results - trivial cases yield a multi-part model where there would previously have been a single monolithic model.
@@ -35,7 +37,11 @@ Because it is totally hidden, it yields results incompatible with previous resul
 Resulting STLs can be, on their face, invalid.  There can be faces left inside volumes.  I don't think a single STL file can unambiguously represent a multi-part model with overlapping parts.
 
 ## DIY with multiple runs
-NEEDSWORK
+Many people have built systems where an external program - typically a shell script - and an OpenSCAD program cooperate to determine how many runs are required, and to run the OpenSCAD program the appropriate number of times, extracting one subcomponent during each run.
+
+This strategy has two distinct problems:
+* It works only from the CLI, not from the GUI.  (OK, you could do something similar using the Customizer or changing a control variable, but it would be even more tedious, not at all automated.)
+* It will generate N separate mesh files; it cannot (without additional post-processing) generate a single 3MF for the entire multi-part model.
 
 ## Face coloring
 Slicers do it, why can’t we? Interior results are unspecified and probably unspecifiable.
@@ -85,7 +91,7 @@ part() nodes could be augmented with as-yet-undefined named arguments that are c
 
 On the one hand, it would be desirable to check that the names are all known, to detect typos.  On the other hand, future-proofing suggests ignoring unknown names, so that a model supplying "new" metadata can still run on an older OpenSCAD release.  Perhaps there should be checking, with a "release" option that allows a particular item to be acceptable even if unknown.
 
-It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.  Best might be if the metadata is required to be identical or present on only one part() call.
+It is not clear what to do when two part() calls with the same name specify different metadata.  Perhaps the metadata contributes to the actual unique identifier, so that those two calls would generate two parts.  Best might be if the metadata is required to be identical or present on only one part() call.  (I'm leaning toward "present on only one part()".)
 
 ## Devilish details
 
