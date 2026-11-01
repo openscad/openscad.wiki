@@ -155,3 +155,24 @@ A.  All of the transformation above the part node *would* apply, so this would g
 
 Q.  What about non-transformation operations other than union/difference/intersection, e.g. hull, minkowski, projection?
 A.  NEEDSWORK.  Maybe the rule is that the only thing that affects a part is transformation, that anything else doesn't affect it.  But:  that would mean you couldn't do cutaways of assemblies with embedded parts.  Maybe part() is ignored inside anything other than an (explicit or implicit) union.
+
+
+
+## Implementation notes
+I started out thinking that there were two basic strategies:
+* Walk the CSG tree once for each part, excluding the other parts.
+* Walk the CSG tree once, accumulating geometry into one mesh per part.
+
+I started to implement the first, and realized a problem:  it doesn't play nice with caching.  Caching assumes that a particular CSG subtree will always yield the same mesh, but with parts in the picture that's not true - each pass will yield different results for the same subtree.  So, absent significant work on caching, that's a non-starter.
+
+The second is more caching-friendly, but there are still cache concerns.  As you're walking the tree, you cannot carry the part designation down and "brand" the meshes with their part designation as you create them, because that would cache wrong:
+```
+module x() { ... complicated stuff ... }
+part("foo") x();
+part("bar") x();
+x();
+```
+If you carry the part designation down, the first call to x() would yield a cache entry for the complicated stuff, *with* the "foo" part designation, and that would be the wrong answer for the second and third calls.
+
+I think the part designation can only be applied on the way up, in the "postfix" call.  At any point in the tree, the current mesh collection consists of a possibly-empty map of part->mesh, plus a possibly-empty unnamed mesh.  (Note that the unnamed mesh here is different from a top-level unnamed mesh, which I've said above has a name of "".)  A PartNode applies the part designation to the unnamed mesh from its children, so that its result is an augmented part->mesh map, plus an empty unnamed mesh.  That way each subtree always generates the same (cacheable) result.  In the example above, the group() node corresponding to x() would always contain the same mesh(es); it is only in the parent part() node that it gets transformed by adding the part designation.
+
