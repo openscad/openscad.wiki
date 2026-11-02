@@ -18,10 +18,11 @@ Multi-color / multi-material 3d printers have become common.  OpenSCAD has no di
   * Export to multiple STLs with names derived from part names.
     * Sanitize!
   * Export to multi-part 3MF.
+* Not breaking Lazy Union workflows (yet).
 
 # Non-Requirements
 * Mapping color() to part metadata.
-* Compatibility with lazy union workflows.
+* Compatibility with Lazy Union workflows.  (That is, if you built a model for a Lazy Union workflow, it doesn't have to work with the parts() workflow, and will not work if only parts() and not LU is enabled.)
 
 # Comparing Basic Approaches
 ## Lazy Union
