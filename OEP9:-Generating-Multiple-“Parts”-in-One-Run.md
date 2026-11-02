@@ -170,6 +170,9 @@ whatever() part("B") ! cube();
 ```
 A.  Consider only the subtree under the !.  The first is equivalent to a model that contains only `part("A") cube();`, while the second is equivalent to a model that contains only `cube();`.
 
+## Open Questions
+* Importing a 3MF could naturally import separate parts.  Should it?  Should there be an option to import them separately, versus unioning them?  Would it be compatible to import a 3MF as multiple parts?  If you have a 3MF that contains one named part, should it import as a not-yet-named assembly, or should it import as a named part?
+* Should there be an un-part operation, that takes a subassembly that is multiple parts and unions them into a single not-yet-named part?
 
 ## Implementation notes
 I started out thinking that there were two basic strategies:
