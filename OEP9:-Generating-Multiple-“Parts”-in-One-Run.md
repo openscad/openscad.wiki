@@ -110,11 +110,14 @@ A.  Let's consider individual cases...
 Q.  What if part() is used as the positive input in a difference?
 ```
 difference() {
-    part("A") sphere();
+    union() {
+        part("A") sphere();
+        part("B") cylinder();
+    }
     cube();
 }
 ```
-A.  Do the subtraction.  The resulting part A is the sphere minus the cube.  (But see the comment on intersection below.)
+A.  Do the subtraction independently for each part in the positive child.  The resulting part A is the sphere minus the cube, and part B is the cylinder minus the cube.  Use case:  cross-section view of a multi-part model.
 
 Q.  What if it's in the negative part?
 ```
@@ -123,16 +126,16 @@ difference() {
     part("A") sphere();
 }
 ```
-A.  Ignore the part() node; do the subtraction.
+A.  Ignore the part() node; do the subtraction.  (More generally, union all of the parts in the negative children, and subtract them from the positive child.)  Use case:  removing a multi-part subassembly from a larger subassembly.  (But:  is this a real use case?  You would almost always want to remove something slightly larger than the multi-part assembly.)
 
-Q. Or intersection?
+Q. Or intersection?  Remember that intersection should be commutative and associative.
 ```
 intersection() {
     cube();
     part("B") sphere();
 }
 ```
-A.  Do the intersection.  Part B is the intersection of the cube and the sphere.  (NEEDSWORK:  but what if there are multiple named parts in the intersection?  Maybe it would be better to say that the top-level part gets the intersection, and part B gets a sphere.  Or maybe ignore part specifications in children of intersections.  Similar questions about part() in the positive side of a difference.  For both, consider also what it might mean if the part() is nested inside the direct child.)
+A.  Do the intersection.  Part B is the intersection of the cube and the sphere.  (NEEDSWORK:  but what if there are multiple named parts in the intersection?  Maybe it would be better to say that the top-level part gets the intersection, and part B gets a sphere.  Or maybe ignore part specifications in children of intersections.  Consider also what it might mean if the part() is nested inside the direct child.)  Use case:  cross-sections of multi-part assemblies.
   
 Q.  What if part() is used in a child of a user module?
 ```
@@ -154,8 +157,16 @@ for (i=[0:9]) translate([i*10,0,0]) part("B") sphere();
 A.  All of the transformation above the part node *would* apply, so this would generate a part A with a cube 10 units above the origin, and a part B with ten spheres spread along the X axis.
 
 Q.  What about non-transformation operations other than union/difference/intersection, e.g. hull, minkowski, projection?
-A.  NEEDSWORK.  Maybe the rule is that the only thing that affects a part is transformation, that anything else doesn't affect it.  But:  that would mean you couldn't do cutaways of assemblies with embedded parts.  Maybe part() is ignored inside anything other than an (explicit or implicit) union.
+A.  NEEDSWORK.  Maybe the rule is that the only thing that affects a part is transformation, that anything else doesn't affect it.  But:  that would mean you couldn't do cutaways of assemblies with embedded parts.  Maybe part() is ignored inside anything other than an (explicit or implicit) union.  I think hull and minkowski end up needing to union the parts in the subassemblies.  projection() could yield a multi-part result, one part for each part in its children.
 
+Q.  What about the ! modifier?
+```
+whatever() ! part("A") cube();
+```
+```
+whatever() part("B") ! cube();
+```
+A.  Consider only the subtree under the !.  The first is equivalent to a model that contains only `part("A") cube();`, while the second is equivalent to a model that contains only `cube();`.
 
 
 ## Implementation notes
