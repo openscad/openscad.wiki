@@ -16,6 +16,7 @@ Multi-color / multi-material 3d printers have become common.  OpenSCAD has no di
 * Allow overlapping parts, to support slicer interleaving of materials and use as modifier volumes.
 * Initial export support
   * Export to multiple STLs with names derived from part names.
+    * Sanitize!
   * Export to multi-part 3MF.
 
 # Non-Requirements
