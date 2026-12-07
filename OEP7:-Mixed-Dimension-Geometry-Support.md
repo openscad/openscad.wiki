@@ -139,3 +139,5 @@ Already implemented, no particular change needed.
 [ Non-authors please add your comments below. ]
 
 What you've called 2D*-in-3D, non-closed combinations of 2D faces floating in 3-space, may be useful for games, scenes, or animation, where you don't need to be able to see the back of the wall.  -- Jordan Brown
+
+You say "only [2-2 and 3-3] should remain valid as top-level, exportable shapes", but 1D-in-2D is quite useful, drawing lines for laser cutters.  Similarly, something that might be called 2D-in-3D seems useful for simple cases of 2.5D machining, drawing flat 2D regions that are to be machined down to particular levels. -- Jordan Brown
